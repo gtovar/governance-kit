@@ -1,0 +1,79 @@
+[
+  {
+    "id": "product",
+    "name": "Producto",
+    "purpose": "Entender necesidades, objetivos y alternativas para decidir qué crear.",
+    "source": "GOV.UK: entender las necesidades de las personas",
+    "url": "https://www.gov.uk/service-manual/service-standard/point-1-understand-user-needs"
+  },
+  {
+    "id": "design",
+    "name": "Diseño y experiencia",
+    "purpose": "Comprender cómo las personas usan una solución y mejorar la interacción.",
+    "source": "ISO 9241-210: diseño centrado en las personas",
+    "url": "https://www.iso.org/standard/77520.html"
+  },
+  {
+    "id": "work",
+    "name": "Gestión del trabajo",
+    "purpose": "Organizar, priorizar y adaptar el trabajo a medida que se aprende.",
+    "source": "Scrum Guide: marco de trabajo",
+    "url": "https://scrumguides.org/scrum-guide.html"
+  },
+  {
+    "id": "requirements",
+    "name": "Requisitos",
+    "purpose": "Relacionar necesidades y restricciones con comportamientos claros.",
+    "source": "ISO/IEC/IEEE 12207:2026: procesos del ciclo de vida",
+    "url": "https://www.iso.org/standard/90219.html",
+    "references": [
+      {
+        "source": "ISO/IEC/IEEE 12207:2026: procesos del ciclo de vida",
+        "url": "https://www.iso.org/standard/90219.html"
+      },
+      {
+        "source": "ISO/IEC/IEEE 29148:2018: vigente; revisión en curso",
+        "url": "https://www.iso.org/standard/72089.html"
+      },
+      {
+        "source": "ISO/IEC/IEEE DIS 29148: borrador; no es la versión vigente",
+        "url": "https://www.iso.org/standard/94091.html"
+      }
+    ]
+  },
+  {
+    "id": "engineering",
+    "name": "Ingeniería",
+    "purpose": "Diseñar, construir y mantener software a lo largo de su vida.",
+    "source": "ISO/IEC/IEEE 12207: ciclo de vida del software",
+    "url": "https://www.iso.org/standard/90219.html"
+  },
+  {
+    "id": "quality",
+    "name": "Calidad y seguridad",
+    "purpose": "Evaluar resultados y atender riesgos de seguridad con evidencia.",
+    "source": "NIST SSDF: desarrollo seguro",
+    "url": "https://www.nist.gov/publications/secure-software-development-framework-ssdf-version-11-recommendations-mitigating-risk"
+  },
+  {
+    "id": "knowledge",
+    "name": "Conocimiento y continuidad",
+    "purpose": "Conservar decisiones, estado y contexto para poder retomar el trabajo.",
+    "source": "DORA: calidad de la documentación",
+    "url": "https://dora.dev/capabilities/documentation-quality/"
+  },
+  {
+    "id": "governance",
+    "name": "Gobernanza",
+    "purpose": "Aclarar reglas, responsabilidades y condiciones aplicables al trabajo.",
+    "source": "ISO/IEC 38500: gobernanza de TI",
+    "url": "https://www.iso.org/standard/81684.html"
+  },
+  {
+    "id": "operations",
+    "name": "Entrega y operación",
+    "purpose": "Entregar cambios, observar el producto y aprender de su uso.",
+    "source": "DORA: entrega continua",
+    "url": "https://dora.dev/capabilities/continuous-delivery/"
+  }
+]

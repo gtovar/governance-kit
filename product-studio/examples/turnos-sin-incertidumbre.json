@@ -1,0 +1,81 @@
+{
+  "format": "umbral-project",
+  "version": 1,
+  "project": {
+    "name": "Turnos sin incertidumbre · ejemplo",
+    "description": "EJEMPLO SINTÉTICO. Clínica imaginaria; no contiene investigación ni datos de personas reales. Sirve para recorrer contexto, decisión, evidencia y trabajo en Umbral.",
+    "product_goal": "Ayudar a pacientes de una clínica pequeña a saber cuándo llegar y qué hacer si su turno cambia.",
+    "checkpoint": "Explorar si un aviso de demora ayuda a las personas a planear su llegada. Próximo paso del ejemplo: aclarar qué señal de demora sería suficientemente confiable.",
+    "checkpoint_updated_at": 1795227487,
+    "records": [
+      {
+        "id": "turnos-idea-aviso",
+        "kind": "idea",
+        "status": "open",
+        "title": "Avisar cuando cambie el tiempo estimado",
+        "body": "Idea por explorar. No se ha comprobado que las personas quieran un aviso ni que la clínica pueda estimar la demora con suficiente precisión.",
+        "created_at": 1795227487,
+        "updated_at": 1795227487,
+        "position": null
+      },
+      {
+        "id": "turnos-evidencia-entrevistas",
+        "kind": "evidence",
+        "status": "open",
+        "title": "Escenario de entrevistas (dato inventado)",
+        "body": "Ejemplo ficticio: en una ronda hipotética, 6 de 8 pacientes dicen que esperar sin saber cuánto falta les dificulta organizar su día. No son entrevistas reales ni evidencia de demanda.",
+        "created_at": 1795227487,
+        "updated_at": 1795227487,
+        "position": null
+      },
+      {
+        "id": "turnos-decision-validar-senal",
+        "kind": "decision",
+        "status": "open",
+        "title": "Aclarar la señal antes de diseñar avisos",
+        "body": "Decisión de ejemplo: no especificar todavía un canal o una notificación. Primero explorar qué información existe sobre los tiempos de espera y quién la mantiene.",
+        "created_at": 1795227487,
+        "updated_at": 1795227487,
+        "position": null
+      },
+      {
+        "id": "turnos-task-mapear-senal",
+        "kind": "task",
+        "status": "in_progress",
+        "title": "Mapear cómo se estima la demora",
+        "body": "Tarea ficticia para hacer visible el próximo trabajo; no implica una metodología ni una prioridad validada.",
+        "created_at": 1795227487,
+        "updated_at": 1795227487,
+        "position": 1
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "body": "EJEMPLO SINTÉTICO: quiero explorar si avisar a pacientes cuando se retrasa su turno podría ayudarles.",
+        "created_at": 1795227487
+      },
+      {
+        "role": "assistant",
+        "body": "Para este ejemplo, separaría lo que se sabe de lo que falta averiguar: la espera incierta parece molesta, pero todavía no sabemos si un aviso sería fiable ni cómo cambiaría la experiencia. ¿Qué información usa hoy la clínica para estimar la demora? Esta conversación es ilustrativa y no representa una respuesta verificada con usuarios.",
+        "created_at": 1795227487
+      }
+    ],
+    "links": [
+      {
+        "source_id": "turnos-idea-aviso",
+        "target_id": "turnos-evidencia-entrevistas",
+        "relation": "related",
+        "rationale": "Relación ilustrativa; el contenido sintético no demuestra que la idea resuelva la necesidad.",
+        "created_at": 1795227487
+      },
+      {
+        "source_id": "turnos-task-mapear-senal",
+        "target_id": "turnos-decision-validar-senal",
+        "relation": "implements",
+        "rationale": "El trabajo ficticio explora la información mencionada en la decisión de ejemplo.",
+        "created_at": 1795227487
+      }
+    ]
+  }
+}

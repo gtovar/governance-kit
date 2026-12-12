@@ -89,6 +89,7 @@ The documents below are installed in this repository and are binding when their 
 | Git status / staging / commits | `docs/git_hygiene.md` — Desk/Tray/Canon, Product/Artifact/Experiment, commit protocol (3 axes) |
 | Project state docs (`PROJECT_STATE.md` etc.) | `docs/templates/project_state_fill_guide.md` — fixed structure, 4 triggers, snapshot |
 | User stories / HUs | `docs/templates/HU_template.md`, `empezar_historia.md`, `cerrar_historia.md` |
+| Design or build a screen, or materially change a user-facing flow | `docs/SCREEN_DESIGN_PLAYBOOK.md` — prepare or continue the screen brief through the work allowed by the current phase |
 | New repository docs | `docs/templates/` — use the fixed templates; never invent section layouts |
 | Doc health | `scripts/doc-health.sh` — must be clean before closing a work block; add project-only exclusions via `.doc-health-ignore`, never hand-edit the script |
 | Instruction registry (`docs/instruction-registry.json`) | `scripts/check-registry.py` — must pass before closing a change to the registry |

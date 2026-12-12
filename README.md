@@ -162,6 +162,121 @@ Reconcile governance findings.
 
 ## Roadmap
 
+**EXPERIMENT (Screen Design & Engineering)**: the installed
+[playbook](core/docs/SCREEN_DESIGN_PLAYBOOK.md) and
+[screen brief template](core/templates/screen_brief_template.md) provide a
+workflow for screen design, handoff, implementation, and verification. All
+project profiles receive both documents. The shipped constitution routes
+screen work to the playbook. Projects with a customized constitution can adopt
+that routing entry through their existing local governance process.
+The design rubric evaluates viable options against task and domain evidence
+before the owner elects to weigh reuse, time, cost, or effort.
+The handoff includes a screen construction record linking design decisions
+and the applicable playbook steps to their sources and rendered evidence.
+The draft [Knowledge Foundation report](reports/screen-design-knowledge-foundation.md)
+maps the proposed practices to research, standards, and professional guidance.
+The [program audit](reports/screen-design-program.md#mission-to-evidence-audit)
+matches the owner's 32 missions and 10 deliverables against current evidence.
+The current tree supports 21 missions at their documented scope, with eight
+partial, two without dedicated evidence, and final acceptance pending.
+The installable [screen pattern library](core/docs/SCREEN_PATTERN_LIBRARY.md)
+compares record pages, dialogs, embedded sections, and work queues using
+independent examples. The
+[transfer findings](reports/screen-design-program.md#transfer-test-on-exception-approvals)
+explain why the method separates the entry surface from the review surface.
+The kit owns the methodology, templates, and reusable examples. Consumer
+projects own their code, domain decisions, and rendered evidence. The
+[distribution decision](reports/screen-design-program.md#distribution-boundary-decision)
+records this boundary. Open decisions include a portable reference implementation,
+representative user observation, screen-specialist agent architecture, blind
+review, and final release acceptance. Evaluate Spec Kit automation after
+repeated use. This experiment does not advance a kit roadmap phase.
+
+**EXPERIMENT (Umbral product workspace)**: `product-studio/` is a standalone
+local implementation of an AI-assisted product workspace, created to make the
+broader product-development vision concrete. It is not installed by the kit and
+does not advance a kit roadmap phase. It stores project context locally and can
+invoke the existing Codex CLI for conversation or explicitly selected work in
+a configured folder. Its product direction, evidence, limitations and pending
+discovery are recorded in
+[`product-studio/README.md`](product-studio/README.md#continuation-and-product-direction).
+[`product-studio/PRODUCT.md`](product-studio/PRODUCT.md) separates the proposed
+product capabilities from the local prototype boundary and unresolved questions.
+Two explicitly synthetic, importable projects in `product-studio/examples/`
+make the prototype's continuity and cross-project boundaries inspectable;
+their invented evidence is not user research. The product README gives a
+source-based inspection path that stops before sending anything to Codex; its
+screens remain unverified in a browser.
+The supplied conversation export identified 16 historical capabilities and a
+separate six-domain proposal; Umbral now presents both as non-binding context.
+The inventory mixes projects and has not been reconciled with this checkout.
+The user's wider product idea remains exploratory, and no product boundary
+has been decided.
+This experiment does not advance a kit roadmap phase.
+The workspace can also propose conversation-derived records and links for human review
+and serializes AI requests per project or configured folder within the server.
+Optional per-message web search is available for read-only conversations;
+the reference catalogue is not treated as automatically consulted source text.
+Project-scoped keyword search and bounded retrieval of older relevant messages
+support continuity; retrieval can miss context expressed in different words.
+User-created or explicitly accepted AI-proposed links between project records
+make decisions, supporting evidence, and work relationships available to both
+the person and the AI collaborator; each proposed link carries its rationale.
+The project trace view shows connected records, relationship direction and
+rationale, plus records with no links; it does not assert that recorded
+relationships are true or require a development lifecycle.
+The cross-project overview summarizes each project's goal, recent activity,
+checkpoint and its date, saved ideas and open work while preserving separate
+contexts and each project's chosen work order; it does not compare project
+value or recommend priorities. Checkpoint visibility there has source-level
+implementation; a manual API check confirmed the portfolio response includes
+checkpoint text and date. The rendered cards have not been browser-verified.
+By default, the AI receives only the active project's context. In conversation
+mode, the person can explicitly select up to 12 other projects to share minimal
+summaries; conversations, decisions, evidence and folder paths are omitted.
+Each selection can be expanded to preview the shared fields; the server
+recomputes its summary when sending. The preview may lag changes made outside
+the current app session. This path is in source but has not been
+runtime-verified. It does not determine whether ideas belong together or record
+cross-project impact.
+The “Visión propuesta” screen shows a provisional composed-system concept,
+distinguishes Umbral, governance-kit and external tools, and labels the user's
+problem framing as a hypothesis rather than an approved requirement. It now
+states a proposed authority boundary between AI interpretation, human choices
+and external execution/evidence; this is not a verified or enforced model. Its
+interaction points are unnumbered and explicitly non-sequential. A new
+six-part screen maps responsibilities to disciplines, current pieces and
+boundaries while treating source links as pointers, not automatic consultation.
+The proposal now opens with a three-part guided summary before exposing its
+long analysis, so a reviewer can understand the system, existing pieces and
+open boundaries without starting in a wall of text. This summary is a review
+aid, not a product decision.
+The user reports completing that summary and provisionally approving the
+composed-system hypothesis for continued exploration. This does not approve
+the web interface or settle where the system should live. Umbral now exposes the continuity workflow through local MCP and the same
+project store as its web interface. Setup, implementation scope, and the next
+decision are recorded in [the studio handoff](product-studio/README.md#resume-a-project-from-codex).
+It cites the 2026 ISO life-cycle standard's statement that no single model or
+method is required, distinguishes the published 29148 standard from its draft
+revision, and replaces the obsolete NASA 7123.1C citation with active 7123.1D.
+The separate perspectives catalogue now exposes those multiple lifecycle and
+requirements references without saying the assistant has read them.
+Individual projects can opt in to sending the kit constitution as guidance;
+this reference does not install the kit or enforce its controls.
+Markdown handoff and JSON backup/import support continuity with another agent;
+imports create separate projects and reset local access settings.
+An optional product goal and person-controlled work ordering are included in
+conversation context and restored from backups; they do not imply Scrum adoption.
+An editable, human-authored continuity checkpoint is now persisted per project,
+included in AI context, Markdown handoff and JSON backup/import. The assistant
+receives timestamps for the checkpoint, included records and recent messages so
+it can surface conflicts, but cannot save or replace the checkpoint. This
+guidance and runtime conflict handling remain unverified. A manual API check
+using a disposable database confirmed that checkpoint text and timestamp
+survive saving, reopening and backup/import.
+Open decision: whether and how this experiment relates to the portable kit; no
+integration or product-boundary decision has been made.
+
 **DONE (v0.6.0 — visible Codex update checks and safe archive retirement)**:
 the opt-in Codex adapter
 now connects the installed release checker to `SessionStart` and emits a UI
@@ -415,6 +530,13 @@ contract is validated after rollout in a fresh project session.
 
 ## Recorded decisions
 
+- **Screen workflow ownership (DDR):** the workflow phase list and frontend
+  state template establish where screen work fits but own different concerns.
+  The recurring design-to-build handoff merits a separate installed playbook
+  (G0: source workflow and frontend template; G1: related owners retained;
+  G2: reusable operational workflow; G3: indexed playbook and output template,
+  linked from the constitution). Keep project-specific briefs with their
+  consuming projects.
 - **Codex update notice ownership (DDR):** extend the existing Codex adapter;
   its hook delegates to the installed checker instead of adding a second
   release client or an MCP server. README owns setup and migration guidance

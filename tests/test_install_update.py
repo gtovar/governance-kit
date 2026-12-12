@@ -85,6 +85,27 @@ class InstallUpdateIntegrationTest(unittest.TestCase):
                 "docs/process/DEVELOPMENT_WORKFLOW.md",
             ):
                 self.assertIn(process_doc, manifest["files"])
+
+            playbook = "docs/SCREEN_DESIGN_PLAYBOOK.md"
+            screen_template = "docs/templates/screen_brief_template.md"
+            screen_pattern_library = "docs/SCREEN_PATTERN_LIBRARY.md"
+            screen_files = [
+                (playbook, f"core/{playbook}"),
+                (screen_pattern_library, f"core/{screen_pattern_library}"),
+                (screen_template, "core/templates/screen_brief_template.md"),
+            ]
+            self.assertFalse((target / "docs/screen-patterns").exists())
+            self.assertFalse((target / "reports").exists())
+            for installed_path, source_path in screen_files:
+                self.assertEqual(
+                    (target / installed_path).read_bytes(),
+                    (KIT_ROOT / source_path).read_bytes(),
+                )
+                self.assertEqual(manifest["files"][installed_path]["src"], source_path)
+            self.assertIn(playbook, (target / "AGENTS.md").read_text())
+            self.assertIn("SCREEN_PATTERN_LIBRARY.md", (target / playbook).read_text())
+            self.assertIn("SCREEN_PATTERN_LIBRARY.md", (target / "docs/index.md").read_text())
+
             self.assertEqual(
                 manifest["distribution"]["github_repository"],
                 "gtovar/governance-kit",

@@ -1,8 +1,6 @@
 # Database Seeder Guide (Template)
 
-> Generalizada a partir de la guía Sequelize original.
-> Regla del kit: si un proyecto crea una base de datos, debe tener una guía de seeders con este formato.
-> Adaptar los comandos a la herramienta del proyecto (Sequelize CLI, Alembic, Prisma, Flyway, raw SQL).
+> Projects that create a database use this format to document their seed data. Adapt the commands to the project’s chosen seeding tool.
 
 ## Purpose
 

@@ -1,0 +1,46 @@
+{
+  "format": "umbral-project",
+  "version": 1,
+  "project": {
+    "name": "Agenda de talleres · ejemplo",
+    "description": "EJEMPLO SINTÉTICO e independiente del proyecto de turnos. Se usa para explorar la vista de varios proyectos y la selección explícita de contexto.",
+    "product_goal": "Ayudar a un taller comunitario imaginario a coordinar inscripciones y cambios de horario.",
+    "checkpoint": "Idea inicial: entender cómo se avisan hoy los cambios de horario. No hay investigación ni decisión de construir una aplicación.",
+    "checkpoint_updated_at": 1795227487,
+    "records": [
+      {
+        "id": "agenda-idea-cambios",
+        "kind": "idea",
+        "status": "open",
+        "title": "Avisar cambios de horario a las personas inscritas",
+        "body": "Idea sintética. Compartir el tema de avisos con otro proyecto no significa que ambos sean el mismo producto.",
+        "created_at": 1795227487,
+        "updated_at": 1795227487,
+        "position": null
+      },
+      {
+        "id": "agenda-task-entender-proceso",
+        "kind": "task",
+        "status": "open",
+        "title": "Describir cómo se comunican los cambios hoy",
+        "body": "Próxima tarea ilustrativa. No es una prioridad validada.",
+        "created_at": 1795227487,
+        "updated_at": 1795227487,
+        "position": 1
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "body": "EJEMPLO SINTÉTICO: el taller cambia horarios a veces y quiero entender a quién afecta.",
+        "created_at": 1795227487
+      },
+      {
+        "role": "assistant",
+        "body": "Antes de elegir una solución, el ejemplo deja abierta una pregunta: quién se entera del cambio y cómo lo recibe ahora. No hay datos reales ni decisión de implementar una herramienta.",
+        "created_at": 1795227487
+      }
+    ],
+    "links": []
+  }
+}

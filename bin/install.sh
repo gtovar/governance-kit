@@ -130,7 +130,7 @@ cmd_project() {
   # Documentation governance policies (never overwrite)
   local docs_dest="$target/docs"
   mkdir -p "$docs_dest"
-  for doc in index.md ADR_POLICY.md documentation_rules.md git_hygiene.md good_practices.md session_rituals.md TESTING_STRATEGY.md learning_capture.md instruction-registry.json instruction-registry.schema.json; do
+  for doc in index.md ADR_POLICY.md documentation_rules.md git_hygiene.md good_practices.md session_rituals.md TESTING_STRATEGY.md SCREEN_DESIGN_PLAYBOOK.md SCREEN_PATTERN_LIBRARY.md learning_capture.md instruction-registry.json instruction-registry.schema.json; do
     if [ -e "$docs_dest/$doc" ]; then
       skip "$docs_dest/$doc"
     else
@@ -142,7 +142,7 @@ cmd_project() {
   # Templates with fixed structure (never overwrite)
   local tpl_dest="$target/docs/templates"
   mkdir -p "$tpl_dest"
-  for tpl in HU_template.md cerrar_historia.md empezar_historia.md project_state_fill_guide.md readme_reentry_template.md readme.guia.md sprint_log_template.md pull_request_template.md issue_feature.md issue_bug_spike.md design_document_template.md api_reference_template.md quickstart_template.md seeders.guia.md project_state_frontend_template.md pending_work_template.md; do
+  for tpl in HU_template.md cerrar_historia.md empezar_historia.md project_state_fill_guide.md readme_reentry_template.md readme.guia.md sprint_log_template.md pull_request_template.md issue_feature.md issue_bug_spike.md design_document_template.md api_reference_template.md quickstart_template.md seeders.guia.md project_state_frontend_template.md screen_brief_template.md pending_work_template.md; do
     if [ -e "$tpl_dest/$tpl" ]; then
       skip "$tpl_dest/$tpl"
     else

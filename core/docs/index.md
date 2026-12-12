@@ -21,6 +21,8 @@
 - [PROJECT_MAP.md](process/PROJECT_MAP.md) — phases, gates, ESTAMOS AQUÍ
 - [CURRENT_STAGE.md](process/CURRENT_STAGE.md) — operational checkpoint
 - [DEVELOPMENT_WORKFLOW.md](process/DEVELOPMENT_WORKFLOW.md) — how work advances
+- [SCREEN_DESIGN_PLAYBOOK.md](SCREEN_DESIGN_PLAYBOOK.md) — how to design, hand off, build, and verify a screen or user-facing flow
+- [SCREEN_PATTERN_LIBRARY.md](SCREEN_PATTERN_LIBRARY.md) — compare record pages, modal dialogs, embedded sections, and work queues using independent examples
 
 ## Templates (reusable)
 
@@ -29,6 +31,7 @@
 - [empezar_historia.md](templates/empezar_historia.md)
 - [project_state_fill_guide.md](templates/project_state_fill_guide.md)
 - [project_state_frontend_template.md](templates/project_state_frontend_template.md)
+- [screen_brief_template.md](templates/screen_brief_template.md)
 - [readme_reentry_template.md](templates/readme_reentry_template.md)
 - [readme.guia.md](templates/readme.guia.md)
 - [sprint_log_template.md](templates/sprint_log_template.md)

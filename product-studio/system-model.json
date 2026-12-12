@@ -1,0 +1,74 @@
+{
+  "title": "Mapa conceptual recuperado",
+  "status": "Propuesta histórica; no es una arquitectura de producto aprobada",
+  "provenance": "Recuperado del archivo de conversación que compartió la persona, fechado el 20 de noviembre de 2026. El inventario de 16 capacidades se reunió a partir de materiales históricos del espacio de trabajo, incluidos artefactos de varios proyectos; no demuestra que cada capacidad pertenezca a governance-kit ni que exista en su implementación actual.",
+  "relationship": "Una capacidad puede apoyar a más de un dominio de responsabilidad. El mapa permite relaciones de muchos a muchos y no implica un producto, servicio o módulo por elemento.",
+  "responsibility_domains": [
+    {
+      "id": "direction",
+      "name": "Dirección",
+      "observed_in_kit": "Indirecta",
+      "responsibility": "Establece autoridad y límites del trabajo; el kit no elige los objetivos del producto consumidor.",
+      "capabilities": ["C01", "C06", "C11", "C16"]
+    },
+    {
+      "id": "governance",
+      "name": "Gobernanza",
+      "observed_in_kit": "Central",
+      "responsibility": "Define autoridad, políticas, precedencia, obligaciones y excepciones.",
+      "capabilities": ["C01", "C03", "C06", "C07", "C12", "C16"]
+    },
+    {
+      "id": "management",
+      "name": "Gestión",
+      "observed_in_kit": "De apoyo",
+      "responsibility": "Mantiene estado, fases, continuidad, registros de trabajo y siguientes acciones.",
+      "capabilities": ["C02", "C03", "C04", "C05", "C11", "C14"]
+    },
+    {
+      "id": "knowledge",
+      "name": "Conocimiento",
+      "observed_in_kit": "Central",
+      "responsibility": "Mantiene documentación canónica, decisiones, contexto y aprendizaje.",
+      "capabilities": ["C04", "C05", "C06", "C10", "C12", "C15"]
+    },
+    {
+      "id": "execution",
+      "name": "Ejecución",
+      "observed_in_kit": "Instrumental",
+      "responsibility": "Distribuye y activa reglas de trabajo mediante instaladores, adaptadores, skills, scripts y hooks.",
+      "capabilities": ["C02", "C03", "C07", "C08", "C13", "C14"]
+    },
+    {
+      "id": "assurance",
+      "name": "Aseguramiento",
+      "observed_in_kit": "Central",
+      "responsibility": "Inspecciona trabajo y controles mediante auditorías, revisiones, pruebas y criterios de cierre.",
+      "capabilities": ["C07", "C09", "C12", "C15", "C16"]
+    }
+  ],
+  "current_checkout_note": "Lectura estática de los archivos rastreados en governance-kit HEAD 4579a49. Los archivos prueban que existen contratos o mecanismos, no que todas las instalaciones consumidoras los ejecuten ni que el resultado final sea confiable. Las pruebas del governance-kit no se ejecutaron durante esta inspección.",
+  "capabilities": [
+    {"id":"C01","name":"Gobierno de instrucciones y autoridad","historical_evidence":"Documentado","current_checkout":{"status":"Parcial: constitución y registro existen; su aplicación depende de los agentes y vehículos configurados.","evidence":["core/AGENTS.md","core/docs/instruction-registry.json","scripts/check-registry.py"]}},
+    {"id":"C02","name":"Interpretación de intención","historical_evidence":"Documentado","current_checkout":{"status":"Contrato definido; la activación integral no se verifica de forma determinística.","evidence":["skills/governance-gatekeeper/SKILL.md"]}},
+    {"id":"C03","name":"Gobierno de procesos","historical_evidence":"Documentado","current_checkout":{"status":"Workflow y rituales están documentados; las fases del kit son plantillas para proyectos consumidores.","evidence":["core/docs/process/DEVELOPMENT_WORKFLOW.md","core/docs/session_rituals.md","core/docs/process/CURRENT_STAGE.md"]}},
+    {"id":"C04","name":"Gestión del estado","historical_evidence":"Documentado","current_checkout":{"status":"Hay contratos y plantillas de estado; este checkout no tiene estado operativo consumidor rellenado.","evidence":["core/docs/process/CURRENT_STAGE.md","core/docs/process/PROJECT_MAP.md","core/PROJECT_STATE.md"]}},
+    {"id":"C05","name":"Continuidad entre sesiones","historical_evidence":"Uso histórico","current_checkout":{"status":"Parcial: rituales, formatos y adaptadores existen; el estado completo vive en cada proyecto consumidor.","evidence":["core/README_REENTRY.md","core/docs/session_rituals.md","adapters/claude/settings.json","adapters/codex/hooks.json"]}},
+    {"id":"C06","name":"Gobierno de decisiones","historical_evidence":"Parcial","current_checkout":{"status":"Política ADR/DDR y análisis de decisiones están definidos como documentos y skill invocable.","evidence":["core/docs/ADR_POLICY.md","skills/decision-expander/SKILL.md"]}},
+    {"id":"C07","name":"Políticas ejecutables","historical_evidence":"Uso histórico","current_checkout":{"status":"Scripts determinísticos existen; el bloqueo no se impone universalmente y depende de la integración.","evidence":["scripts/governance-audit.py","scripts/check-registry.py","scripts/check-skills-lock.py","scripts/doc-health.sh","bin/install.sh"]}},
+    {"id":"C08","name":"Exposición de capacidades mediante MCP","historical_evidence":"Uso histórico","current_checkout":{"status":"No se encontró un servidor MCP propio en este checkout.","evidence":[]}},
+    {"id":"C09","name":"Verificación y calidad","historical_evidence":"Parcial","current_checkout":{"status":"Estrategia, revisión y suites existen; no demuestran por sí solas resultados integrales en proyectos consumidores.","evidence":["core/docs/TESTING_STRATEGY.md","skills/governance-reviewer/SKILL.md","tests/test_governance_audit.py","tests/test_install_update.py"]}},
+    {"id":"C10","name":"Aprendizaje institucional","historical_evidence":"Parcial","current_checkout":{"status":"Política de captura y herramienta existen; la incorporación al conocimiento depende del flujo de sesión.","evidence":["core/docs/learning_capture.md","scripts/learning-capture.sh"]}},
+    {"id":"C11","name":"Gestión del trabajo","historical_evidence":"Parcial","current_checkout":{"status":"Fases, historias y registros están cubiertos parcialmente; no hay un gestor integrado de producto o portafolio en el kit.","evidence":["core/docs/process/DEVELOPMENT_WORKFLOW.md","core/templates/sprint_log_template.md","core/templates/HU_template.md"]}},
+    {"id":"C12","name":"Gobierno de documentación","historical_evidence":"Uso histórico","current_checkout":{"status":"Política y verificador determinístico existen; doc-health se ejecutó en este checkout.","evidence":["core/docs/documentation_rules.md","scripts/doc-health.sh"]}},
+    {"id":"C13","name":"Análisis previo de decisiones","historical_evidence":"Parcial","current_checkout":{"status":"Skill invocable con política de activación; no es una etapa automática de cada solicitud.","evidence":["skills/decision-expander/SKILL.md","skills/decision-expander/ACTIVATION_POLICY.md"]}},
+    {"id":"C14","name":"Coordinación multiagente","historical_evidence":"Sin verificar","current_checkout":{"status":"Parcial: hay definiciones de revisor por agente; no se encontró orquestación integral de equipos de agentes.","evidence":["adapters/codex/agents/reviewer.md","adapters/opencode/agent/reviewer.md"]}},
+    {"id":"C15","name":"Observabilidad y auditoría","historical_evidence":"Parcial","current_checkout":{"status":"Auditoría estática y registros de cambios existen; no equivalen a telemetría integral de resultados de producto.","evidence":["scripts/governance-audit.py","scripts/log-hygiene.sh","tests/test_governance_audit.py"]}},
+    {"id":"C16","name":"Gobierno del propio sistema","historical_evidence":"Parcial","current_checkout":{"status":"Precedencia, versión y verificaciones de registro existen; la cobertura de gobierno de sí mismo es parcial.","evidence":["core/AGENTS.md","core/docs/instruction-registry.json","scripts/check-registry.py","scripts/check-skills-lock.py","VERSION"]}}
+  ],
+  "identity_hypotheses": [
+    "Un sistema portátil y especializado de gobernanza para ingeniería de software asistida por IA.",
+    "Un sistema más amplio de desarrollo de productos de software con IA, donde la gobernanza sea una responsabilidad entre varias."
+  ],
+  "hypothesis_status": "Ambas descripciones aparecieron en la conversación fuente. La inspección del repositorio respaldó la primera como descripción del kit actual; la segunda sigue siendo una posible visión de producto más amplia, no una identidad establecida para el kit."
+}

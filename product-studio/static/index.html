@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Umbral — espacio de producto</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail" aria-label="Navegación principal">
+      <a class="brand" href="/" aria-label="Umbral, inicio"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>umbral<small>PRODUCT STUDIO</small></span></a>
+      <div class="rail-label">ESPACIO DE TRABAJO</div>
+      <nav class="nav">
+        <button class="nav-item" data-view="portfolio"><span class="nav-icon">▧</span> Proyectos</button>
+        <button class="nav-item active" data-view="conversation"><span class="nav-icon">◌</span> Conversación</button>
+        <button class="nav-item" data-view="knowledge"><span class="nav-icon">▤</span> Contexto <span class="nav-count" id="knowledgeCount">0</span></button>
+        <button class="nav-item" data-view="decisions"><span class="nav-icon">◇</span> Decisiones <span class="nav-count" id="decisionCount">0</span></button>
+        <button class="nav-item" data-view="work"><span class="nav-icon">☷</span> Trabajo <span class="nav-count" id="taskCount">0</span></button>
+        <button class="nav-item" data-view="trace"><span class="nav-icon">⌘</span> Trazabilidad</button>
+        <button class="nav-item" data-view="search"><span class="nav-icon">⌕</span> Buscar</button>
+        <button class="nav-item" data-view="system"><span class="nav-icon">⌘</span> Mapa del sistema</button>
+        <button class="nav-item" data-view="proposal"><span class="nav-icon">◇</span> Visión propuesta</button>
+        <button class="nav-item" data-view="areas"><span class="nav-icon">✳</span> Perspectivas</button>
+      </nav>
+      <div class="rail-bottom"><div class="connection"><span class="connection-dot"></span><span><strong>Tu espacio, en tu equipo</strong><small>Datos guardados localmente</small></span></div><button id="settingsBtn" class="text-button">Configurar proyecto</button><br><button id="portableBtn" class="text-button">Compartir o respaldar</button></div>
+    </aside>
+    <div class="main-wrap">
+      <header class="topbar"><div class="project-control"><span class="project-symbol">U</span><div><label for="projectSelect">PROYECTO ACTIVO</label><select id="projectSelect" aria-label="Proyecto activo"></select></div></div><div class="top-actions"><span class="prototype-label">UNA PROPUESTA PARA EXPLORAR</span><button class="button subtle" id="mobilePortableBtn">Respaldo</button><button class="button subtle" id="mobileSettingsBtn">Configurar</button><button class="button subtle" id="newProjectBtn">+ Nuevo proyecto</button></div></header>
+      <main id="main" tabindex="-1"></main>
+    </div>
+    <aside class="context-panel" id="contextPanel" aria-label="Contexto del proyecto"></aside>
+  </div>
+  <dialog id="modal"><form id="modalForm"><div class="modal-header"><div><p class="modal-overline" id="modalOverline"></p><h2 id="modalTitle"></h2></div><button type="button" class="icon-button" id="closeModal" aria-label="Cerrar">×</button></div><div id="modalFields"></div><div class="modal-actions"><button type="button" class="button subtle" id="cancelModal">Cancelar</button><button type="submit" class="button primary" id="saveModal">Guardar</button></div><p class="form-error" id="formError" role="alert"></p></form></dialog>
+  <input id="importFile" type="file" accept="application/json,.json" class="hidden" aria-label="Archivo de respaldo">
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

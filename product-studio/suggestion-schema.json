@@ -1,0 +1,35 @@
+{
+  "type": "object",
+  "properties": {
+    "suggestions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {"type": "string", "enum": ["idea", "decision", "evidence", "task"]},
+          "title": {"type": "string"},
+          "body": {"type": "string"},
+          "rationale": {"type": "string"}
+        },
+        "required": ["kind", "title", "body", "rationale"],
+        "additionalProperties": false
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_ref": {"type": "string", "pattern": "^(suggestion:[0-5]|record:[a-f0-9]{32})$"},
+          "target_ref": {"type": "string", "pattern": "^(suggestion:[0-5]|record:[a-f0-9]{32})$"},
+          "relation": {"type": "string", "enum": ["related", "supported_by", "implements", "verifies"]},
+          "rationale": {"type": "string"}
+        },
+        "required": ["source_ref", "target_ref", "relation", "rationale"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["suggestions", "relationships"],
+  "additionalProperties": false
+}
