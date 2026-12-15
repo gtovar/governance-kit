@@ -1,7 +1,7 @@
 # Git Hygiene & Working Tree Protocol
 
-> **Vehículo**: enrutada desde la constitución al tocar git/commits + hook determinista `commit-msg.sh` (Conventional Commits). La clasificación Desk/Tray/Canon y el protocolo de 3 ejes son juicio del agente, auditado por el subagente `reviewer`.
-> **Autoridad**: normativa.
+> **Vehicle**: routed from the constitution when touching git/commits + deterministic hook `commit-msg.sh` (Conventional Commits). The Desk/Tray/Canon classification and the 3-axis protocol are agent judgment, audited by the `reviewer` subagent.
+> **Authority**: normative.
 
 > **Key point:** We do not aim for a "perfectly clean working tree". We aim for a working tree that is **readable, classified, and checkpointed with intent**.
 

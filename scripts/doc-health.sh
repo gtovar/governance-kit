@@ -62,22 +62,23 @@ if [ $? -ne 0 ]; then
 fi
 
 echo "== doc-health =="
-echo "Raíz: $ROOT"
+echo "Root: $ROOT"
 echo ""
 
-# 1) Fences ``` desbalanceados
-echo "-- 1) Fences (\`\`\`) balanceados --"
+# 1) Unbalanced ``` fences
+echo "-- 1) Balanced fences (\`\`\`) --"
 while IFS= read -r f; do
   [ -z "$f" ] && continue
   count="$(grep -c '^```' "$f" || true)"
   if [ $(( count % 2 )) -ne 0 ]; then
-    echo "FENCE DESBALANCEADO: $f (encontrados $count marcadores \`\`\`)" | tee -a "$REPORT"
+    echo "UNBALANCED FENCE: $f (found $count \`\`\` markers)" | tee -a "$REPORT"
   fi
 done <<< "$MD_FILES"
 
-# 2) Links internos rotos: [texto](ruta) donde ruta es relativa (no http/https, no solo ancla)
+# 2) Broken internal links: [text](path) where path is local (not http/https, not anchor-only).
+# Absolute paths are checked as-is; relative paths resolve from the linking file.
 echo ""
-echo "-- 2) Links internos rotos --"
+echo "-- 2) Broken internal links --"
 while IFS= read -r f; do
   [ -z "$f" ] && continue
   dir="$(dirname "$f")"
@@ -87,7 +88,9 @@ while IFS= read -r f; do
     case "$link" in
       http://*|https://*|mailto:*) continue ;;
     esac
-    if [ "$SOURCE_MODE" -eq 1 ] && [ "$dir" = "core/docs" ] && [[ "$link" = templates/* ]]; then
+    if [[ "$link" = /* ]]; then
+      target="$link"
+    elif [ "$SOURCE_MODE" -eq 1 ] && [ "$dir" = "core/docs" ] && [[ "$link" = templates/* ]]; then
       target="core/$link"
     elif [ "$dir" = "." ]; then
       target="$link"
@@ -95,36 +98,37 @@ while IFS= read -r f; do
       target="$dir/$link"
     fi
     if [ ! -e "$target" ]; then
-      echo "LINK ROTO: $f -> $link" | tee -a "$REPORT"
+      echo "BROKEN LINK: $f -> $link" | tee -a "$REPORT"
     fi
   done <<< "$links"
 done <<< "$MD_FILES"
 
-# 3) Docs no indexados en docs/index.md (conocimiento fantasma)
+# 3) Docs not indexed in docs/index.md (ghost docs)
 echo ""
-echo "-- 3) Docs no indexados en $INDEX --"
+echo "-- 3) Docs not indexed in $INDEX --"
 if [ -f "$INDEX" ]; then
   while IFS= read -r f; do
     [ -z "$f" ] && continue
     base="$(basename "$f")"
     # exceptions: the index itself, session-config files, and reusable templates
+    # (the kit's and GitHub Spec Kit's)
     case "$f" in
-      "$INDEX"|AGENTS.md|core/AGENTS.md|CLAUDE.md|docs/templates/*|core/templates/*) continue ;;
+      "$INDEX"|AGENTS.md|core/AGENTS.md|CLAUDE.md|docs/templates/*|core/templates/*|.specify/templates/*) continue ;;
     esac
     if ! grep -qF "$base" "$INDEX"; then
-      echo "DOC NO INDEXADO: $f (no aparece referenciado en $INDEX)" | tee -a "$REPORT"
+      echo "UNINDEXED DOC: $f (not referenced in $INDEX)" | tee -a "$REPORT"
     fi
   done <<< "$MD_FILES"
 else
-  echo "AVISO: no existe $INDEX — no se puede verificar indexación." | tee -a "$REPORT"
+  echo "WARNING: $INDEX does not exist — indexing cannot be checked." | tee -a "$REPORT"
 fi
 
 echo ""
 ISSUES="$(wc -l < "$REPORT" | tr -d ' ')"
 if [ "$ISSUES" -eq 0 ]; then
-  echo "OK — doc-health limpio (0 hallazgos)."
+  echo "OK — doc-health clean (0 findings)."
   exit 0
 else
-  echo "doc-health encontró $ISSUES hallazgo(s). Revisa arriba antes de cerrar el bloque."
+  echo "doc-health found $ISSUES finding(s). Review them above before closing the work block."
   exit 1
 fi

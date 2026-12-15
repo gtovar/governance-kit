@@ -80,7 +80,7 @@ A read-only re-entry with no state change does not trigger this ritual.
 1. Update `PROJECT_STATE.md` per its fill guide (snapshot, one single next action).
 2. Add 3 bullets to the sprint log: **what was done / what was learned / what's next** (mini-retro, factual).
    While writing "what was learned", check each bullet against
-   `docs/learning_capture.md`'s "Qué SÍ pertenece" list (debugging lesson,
+   `docs/learning_capture.md`'s "What belongs in the inbox" list (debugging lesson,
    tooling gotcha, architecture lesson, contract mistake caught by tests,
    recurring-problem fix). For any bullet that qualifies, also append it with
    `scripts/learning-capture.sh` in this same close block — do not defer it to

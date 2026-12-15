@@ -16,26 +16,26 @@ TEST_STATUS: Not run
 
 ## 2. Executive Summary
 
-<1-2 líneas factuales>
+<1-2 factual lines>
 
 ## 3. Component-by-Component Technical State
 
-<nada aún — llenar con componentes reales conforme existan>
+<nothing yet — fill in with real components as they exist>
 
 ## 4. User Story Status (Evidence-Driven)
 
-<sin HUs todavía>
+<no user stories yet>
 
 ## 5. Current Technical Risks
 
-<sin riesgos registrados>
+<no risks recorded>
 
 ## 6. Next Immediate Action
 
-➡️ <una sola acción técnica, 5-15 min>
+➡️ <one single technical action, 5-15 min>
 
 ## Version log
 
-- YYYY-MM-DD — bootstrap desde governance-kit (commit: pending)
+- YYYY-MM-DD — bootstrap from governance-kit (commit: pending)
 
 END OF FILE

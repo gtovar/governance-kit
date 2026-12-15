@@ -1,7 +1,7 @@
 # Good Practices Guide (Canonical)
 
-> **Vehículo**: referencia enrutada desde la constitución (matriz "si toco X") + auditoría del subagente `reviewer` (check #10). Los determinizables (formato, lint, secretos, commits) se bajan a hooks/configs por perfil de fase (roadmap S4); SOLID y juicio de diseño viven aquí y en el reviewer — no son linteables. La filosofía (fundamentos DRY/SOLID) es referencia pura.
-> **Autoridad**: semi-normativa. Manda como baseline de ingeniería; el proyecto puede definir excepciones documentadas.
+> **Vehicle**: reference routed from the constitution (the "if you touch X" matrix) + audit by the `reviewer` subagent (check #10). What can be made deterministic (formatting, lint, secrets, commits) moves to hooks/configs per phase profile (roadmap S4); SOLID and design judgment live here and in the reviewer — they cannot be linted. The philosophy (DRY/SOLID foundations) is pure reference.
+> **Authority**: semi-normative. It governs as the engineering baseline; the project may define documented exceptions.
 
 > Engineering baseline for this repository. Agents must apply these by default;
 > they are not optional "nice to have" conventions to skip for speed.

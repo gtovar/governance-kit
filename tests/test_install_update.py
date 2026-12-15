@@ -210,6 +210,62 @@ class InstallUpdateIntegrationTest(unittest.TestCase):
             finally:
                 skill_source.write_text(original_content)
 
+    def test_install_detects_spec_kit_and_adds_integration_guide(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            target = Path(temp_dir) / "project"
+            (target / ".specify/memory").mkdir(parents=True)
+            (target / ".specify/memory/constitution.md").write_text("# Constitution\n")
+
+            result = self.run_installer(str(target))
+
+            guide = target / "docs/SPEC_KIT_INTEGRATION.md"
+            self.assertTrue(guide.is_file())
+            self.assertIn("Spec Kit detected", result.stdout)
+            manifest = json.loads((target / ".governance-kit/manifest.json").read_text())
+            self.assertIn("docs/SPEC_KIT_INTEGRATION.md", manifest["files"])
+
+    def test_install_without_spec_kit_never_adds_integration_guide(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            target = Path(temp_dir) / "project"
+
+            result = self.run_installer(str(target))
+            self.run_updater("update", str(KIT_ROOT), str(target))
+
+            self.assertNotIn("Spec Kit", result.stdout)
+            self.assertFalse((target / "docs/SPEC_KIT_INTEGRATION.md").exists())
+
+    def test_update_adds_integration_guide_once_spec_kit_is_present(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            target = Path(temp_dir) / "project"
+            self.run_installer(str(target))
+            (target / ".specify").mkdir()
+
+            self.run_updater("update", str(KIT_ROOT), str(target))
+
+            self.assertTrue((target / "docs/SPEC_KIT_INTEGRATION.md").is_file())
+
+    def test_install_warns_when_existing_agents_md_keeps_constitution_inactive(
+        self,
+    ) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            target = Path(temp_dir) / "project"
+            target.mkdir()
+            (target / "AGENTS.md").write_text("# Project design notes\n")
+
+            result = self.run_installer(str(target))
+
+            self.assertEqual((target / "AGENTS.md").read_text(), "# Project design notes\n")
+            self.assertIn("kit constitution is NOT active", result.stdout)
+
+    def test_reinstall_over_kit_constitution_does_not_warn(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            target = Path(temp_dir) / "project"
+            self.run_installer(str(target))
+
+            result = self.run_installer(str(target))
+
+            self.assertNotIn("kit constitution is NOT active", result.stdout)
+
     def test_configure_update_migrates_a_legacy_install(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             target = Path(temp_dir) / "project"

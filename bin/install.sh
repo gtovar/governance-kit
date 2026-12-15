@@ -89,9 +89,16 @@ cmd_project() {
     log "created project dir: $target"
   fi
 
-  # Constitution
+  # Constitution. An AGENTS.md the kit did not install means the project's own
+  # instructions occupy the file every agent loads first, so none of the kit's
+  # rules take effect; say so instead of skipping silently.
   if [ -e "$target/AGENTS.md" ]; then
     skip "$target/AGENTS.md"
+    if ! grep -qF '"AGENTS.md"' "$target/.governance-kit/manifest.json" 2>/dev/null; then
+      log "warning: existing AGENTS.md kept — the kit constitution is NOT active."
+      log "         Move the project's instructions to a document under docs/,"
+      log "         remove AGENTS.md, and run the installer again."
+    fi
   else
     cp "$KIT_DIR/core/AGENTS.md" "$target/AGENTS.md"
     add "$target/AGENTS.md"
@@ -138,6 +145,18 @@ cmd_project() {
       add "$docs_dest/$doc"
     fi
   done
+
+  # GitHub Spec Kit integration guide, only for projects that use Spec Kit
+  if [ -d "$target/.specify" ]; then
+    log "Spec Kit detected (.specify/): installing the integration guide."
+    if [ -e "$docs_dest/SPEC_KIT_INTEGRATION.md" ]; then
+      skip "$docs_dest/SPEC_KIT_INTEGRATION.md"
+    else
+      cp "$KIT_DIR/core/integrations/SPEC_KIT_INTEGRATION.md" "$docs_dest/SPEC_KIT_INTEGRATION.md"
+      add "$docs_dest/SPEC_KIT_INTEGRATION.md"
+    fi
+    log "next: follow docs/SPEC_KIT_INTEGRATION.md to record which framework governs what."
+  fi
 
   # Templates with fixed structure (never overwrite)
   local tpl_dest="$target/docs/templates"

@@ -25,7 +25,7 @@ For the work under review, verify:
 9. **Useful comments**: do added comments explain why rather than restate code?
 10. **Engineering baseline**: does the code comply with `docs/good_practices.md` (naming, structure, SOLID, error handling, testing)?
 11. **Handoff**: if reviewing a session close, verify the close ritual in `docs/session_rituals.md` and the handoff obligations in `AGENTS.md` were followed.
-12. **Repo health lens (5 dimensions)**: Correctitud / Coherencia arquitectónica / Mantenibilidad / Seguridad-privacidad (secrets fuera del repo, sin PII en logs/screenshots/fixtures) / Operabilidad.
+12. **Repo health lens (5 dimensions)**: Correctness / Architectural coherence / Maintainability / Security-privacy (secrets out of the repo, no PII in logs/screenshots/fixtures) / Operability.
 
 ## Output format
 

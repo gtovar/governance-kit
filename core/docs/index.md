@@ -21,6 +21,7 @@
 - [PROJECT_MAP.md](process/PROJECT_MAP.md) — phases, gates, ESTAMOS AQUÍ
 - [CURRENT_STAGE.md](process/CURRENT_STAGE.md) — operational checkpoint
 - [DEVELOPMENT_WORKFLOW.md](process/DEVELOPMENT_WORKFLOW.md) — how work advances
+- `SPEC_KIT_INTEGRATION.md` — installed only in projects that use GitHub Spec Kit (`.specify/`): which framework governs what, and how to adopt the kit
 - [SCREEN_DESIGN_PLAYBOOK.md](SCREEN_DESIGN_PLAYBOOK.md) — how to design, hand off, build, and verify a screen or user-facing flow
 - [SCREEN_PATTERN_LIBRARY.md](SCREEN_PATTERN_LIBRARY.md) — compare record pages, modal dialogs, embedded sections, and work queues using independent examples
 

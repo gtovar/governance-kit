@@ -1,7 +1,7 @@
 # Documentation Rules (Canonical)
 
-> **Vehículo**: skill `documentation-governance` (juicio + gates G0–G3) + verificador determinista `scripts/doc-health.sh` (fences, links, ghost docs). Enrutada desde la constitución cuando se tocan docs canónicos.
-> **Autoridad**: normativa.
+> **Vehicle**: skill `documentation-governance` (judgment + gates G0–G3) + deterministic checker `scripts/doc-health.sh` (fences, links, ghost docs). Routed from the constitution when canonical docs are touched.
+> **Authority**: normative.
 
 > This file is the authoritative documentation policy of this repository.
 > It defines: language and tone, the decision-maker gates for creating documents,
@@ -69,69 +69,69 @@ A doc that is not reachable from an index does not exist for governance purposes
 
 Each document lives in exactly one layer. Writing something outside its layer is an error:
 
-| Capa | Documento |
-| ---- | --------- |
-| Arquitectura / decisiones | `docs/adr/*.md`, `docs/DESIGN_DOCUMENT.md` |
-| Estado técnico actual | `PROJECT_STATE.md` |
-| Reentrada mental | `README_REENTRY.md` |
-| Bitácora de acciones ejecutadas | `Sprint_Log.md` |
-| Cómo correrlo | `QUICKSTART.md` |
-| API real | `docs/API_REFERENCE.md` |
-| Futuro del producto | Roadmap (fuera del estado) |
+| Layer | Document |
+| ----- | -------- |
+| Architecture / decisions | `docs/adr/*.md`, `docs/DESIGN_DOCUMENT.md` |
+| Current technical state | `PROJECT_STATE.md` |
+| Mental re-entry | `README_REENTRY.md` |
+| Log of executed actions | `Sprint_Log.md` |
+| How to run it | `QUICKSTART.md` |
+| Real API | `docs/API_REFERENCE.md` |
+| Product future | Roadmap (outside the state) |
 
-Coherencia cruzada:
+Cross-document coherence:
 
-- **Technical truth (the codebase) overrides everything.** Si PROJECT_STATE contradice al código, gana el código y PROJECT_STATE se corrige.
-- **API_REFERENCE gana** sobre PROJECT_STATE en conflictos de endpoints; PROJECT_STATE gana sobre documentos de proceso en estado de HUs.
-- Nunca duplicar: "si un dato aparece en dos documentos, debe eliminarse uno". Referenciar por nombre y sección (`See API_REFERENCE.md — Section 4.2`), nunca parafrasear ni incrustar.
-- Una HU aparece una sola vez y solo en su estado actual; la historia vive en Git, Sprint_Log y el Version Log.
+- **Technical truth (the codebase) overrides everything.** If PROJECT_STATE contradicts the code, the code wins and PROJECT_STATE is corrected.
+- **API_REFERENCE wins** over PROJECT_STATE in endpoint conflicts; PROJECT_STATE wins over process documents on user story status.
+- Never duplicate: "if a fact appears in two documents, one must be removed". Reference by name and section (`See API_REFERENCE.md — Section 4.2`); never paraphrase or embed.
+- A user story appears once and only in its current state; its history lives in Git, Sprint_Log and the Version Log.
 
 ## Document authority types
 
-No todo documento manda. Clasificar cada documento como:
+Not every document governs. Classify each document as:
 
-- **Normativo (política/instrucción):** manda hasta que se cambia formalmente (ej. "nunca acciones destructivas sin confirmación").
-- **Semi-normativo (diseño/arquitectura):** manda, pero puede cambiar si el costo/beneficio no cuadra.
-- **Descriptivo (notas/recopilación):** no manda; es materia prima.
+- **Normative (policy/instruction):** governs until formally changed (e.g. "never take destructive actions without confirmation").
+- **Semi-normative (design/architecture):** governs, but may change if the cost/benefit does not hold.
+- **Descriptive (notes/collections):** does not govern; it is raw material.
 
-Esto evita que un documento "bonito" secuestre al proyecto.
+This keeps a "nice-looking" document from hijacking the project.
 
 ## Validation checklist (before closing the day)
 
-1. ¿`PROJECT_STATE.md` refleja el estado real del código hoy?
-2. ¿`README_REENTRY.md` dice exactamente dónde retomar mañana?
-3. ¿`Sprint_Log.md` tiene lo ejecutado hoy?
-4. ¿API Reference coincide con todos los endpoints reales?
-5. ¿Se generó ADR si hubo decisión arquitectónica?
-6. ¿QUICKSTART sigue funcionando en limpio?
-7. ¿No hay duplicación entre documentos?
+1. Does `PROJECT_STATE.md` reflect the real state of the code today?
+2. Does `README_REENTRY.md` say exactly where to resume tomorrow?
+3. Does `Sprint_Log.md` contain what was executed today?
+4. Does the API Reference match every real endpoint?
+5. Was an ADR written if there was an architectural decision?
+6. Does QUICKSTART still work from a clean setup?
+7. Is there no duplication between documents?
 
 ## Red flags (badly made document)
 
-Si ocurre una sola, el documento debe corregirse de inmediato:
+If even one occurs, the document must be corrected immediately:
 
-1. Mezcla futuro con presente.
-2. Mezcla bitácora con estado.
-3. Sin commit hash / fecha de actualización.
-4. Sin coordenadas reales (archivos, endpoints, tests).
-5. Secciones "por si acaso".
-6. Explica sin evidencia en código.
-7. Ambiguo sobre DONE.
-8. No verificable con tests.
+1. Mixes future with present.
+2. Mixes log with state.
+3. No commit hash / update date.
+4. No real coordinates (files, endpoints, tests).
+5. "Just in case" sections.
+6. Explains without evidence in code.
+7. Ambiguous about DONE.
+8. Not verifiable with tests.
 
 ## Creation of new documents
 
-Todo documento nuevo debe responder 3 preguntas:
+Every new document must answer 3 questions:
 
-1. ¿Qué propósito único tiene?
-2. ¿Qué documento existente NO puede cumplirlo ya?
-3. ¿Qué evidencia del código lo respalda?
+1. What single purpose does it serve?
+2. Which existing document can NOT already serve it?
+3. What evidence in the code supports it?
 
-Si no cumple estos requisitos, no se crea.
+If it does not meet these requirements, it is not created.
 
 ## Technical sanctions
 
-Ante mezcla de capas, inconsistencias, falta de commit hash, duplicación o HU sin coordenadas: **el documento se rechaza y debe reescribirse completo.**
+On mixed layers, inconsistencies, a missing commit hash, duplication, or a user story without coordinates: **the document is rejected and must be rewritten in full.**
 
 ---
 

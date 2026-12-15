@@ -1,9 +1,9 @@
 # Testing Strategy (Canonical)
 
-> **Vehículo**: enrutada desde la constitución (actividad: tests) + aplicada por el subagente `reviewer` (juicio de profundidad). Determinismo (que los tests corran) vive en CI, perfil S4.
-> **Autoridad**: normativa para elegir profundidad de test; repo-local docs ejecutan la elección.
+> **Vehicle**: routed from the constitution (activity: tests) + applied by the `reviewer` subagent (depth judgment). Determinism (that the tests run) lives in CI, profile S4.
+> **Authority**: normative for choosing test depth; repo-local docs carry out the choice.
 
-Este documento responde: qué nivel de test corresponde a un cambio, cuándo un flujo es crítico, y cuándo una herramienta es táctica vs política.
+This document answers: which test level fits a change, when a flow is critical, and when a tool is tactical vs policy.
 
 ## Core Principles
 

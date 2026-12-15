@@ -58,54 +58,54 @@ trap 'rm -f "$REPORT"' EXIT
 check_line_count() {
   local file="$1" label="$2" max="$3" reason="$4"
   if [ ! -f "$file" ]; then
-    echo "AVISO: no existe $file — se omite el check de $label."
+    echo "NOTE: $file does not exist — skipping the $label check."
     return
   fi
   local lines
   lines="$(wc -l < "$file" | tr -d ' ')"
   if [ "$lines" -gt "$max" ]; then
-    echo "$label EXCEDE $max líneas ($lines): $file — $reason" | tee -a "$REPORT"
+    echo "$label EXCEEDS $max lines ($lines): $file — $reason" | tee -a "$REPORT"
   fi
 }
 
 check_sprint_log_size() {
   local file="$1"
   if [ ! -f "$file" ]; then
-    echo "AVISO: no existe $file — se omite el check de tamaño."
+    echo "NOTE: $file does not exist — skipping the size check."
     return
   fi
   local lines bytes
   lines="$(wc -l < "$file" | tr -d ' ')"
   bytes="$(wc -c < "$file" | tr -d ' ')"
   if [ "$lines" -gt "$SPRINT_LOG_MAX_LINES" ] || [ "$bytes" -gt "$SPRINT_LOG_MAX_BYTES" ]; then
-    echo "$file EXCEDE el umbral de archivado ($lines líneas, $bytes bytes) — recomendado: ./scripts/log-hygiene.sh archive $file" | tee -a "$REPORT"
+    echo "$file EXCEEDS the archive threshold ($lines lines, $bytes bytes) — recommended: ./scripts/log-hygiene.sh archive $file" | tee -a "$REPORT"
   fi
 }
 
 check_dated_entry_count() {
   local file="$1" max="$2"
   if [ ! -f "$file" ]; then
-    echo "AVISO: no existe $file — se omite el check de entradas."
+    echo "NOTE: $file does not exist — skipping the entry-count check."
     return
   fi
   local count
   count="$(grep -cE '^#{2,3} [0-9]{4}-[0-9]{2}-[0-9]{2}' "$file" || true)"
   if [ "$count" -gt "$max" ]; then
-    echo "$file EXCEDE $max entradas ($count) — recomendado: ./scripts/log-hygiene.sh archive $file" | tee -a "$REPORT"
+    echo "$file EXCEEDS $max entries ($count) — recommended: ./scripts/log-hygiene.sh archive $file" | tee -a "$REPORT"
   fi
 }
 
 cmd_check() {
   echo "== log-hygiene: check =="
-  echo "Raíz: $ROOT"
+  echo "Root: $ROOT"
   echo
 
   check_line_count "PROJECT_STATE.md" "PROJECT_STATE.md" "$PROJECT_STATE_MAX_LINES" \
-    "posible violación de snapshot semantics (docs/templates/project_state_fill_guide.md) — reescribir como snapshot, no acumular"
+    "possible violation of snapshot semantics (docs/templates/project_state_fill_guide.md) — rewrite it as a snapshot, do not accumulate"
   check_line_count "README_REENTRY.md" "README_REENTRY.md" "$README_REENTRY_MAX_LINES" \
-    "documento operativo, debe mantenerse compacto"
+    "operational document; keep it compact"
   check_line_count "docs/PENDING_WORK.md" "docs/PENDING_WORK.md" "$PENDING_WORK_MAX_LINES" \
-    "revisar entradas Resolved/Fixed candidatas a archivar (docs/templates/pending_work_template.md)"
+    "review Resolved/Fixed entries that can be archived (docs/templates/pending_work_template.md)"
   check_sprint_log_size "Sprint_Log.md"
   check_dated_entry_count "LEARNING_CAPTURE_INBOX.md" "$LEARNING_INBOX_MAX_ENTRIES"
 
@@ -113,10 +113,10 @@ cmd_check() {
   local issues
   issues="$(wc -l < "$REPORT" | tr -d ' ')"
   if [ "$issues" -eq 0 ]; then
-    echo "OK — log-hygiene limpio (0 hallazgos)."
+    echo "OK — log-hygiene clean (0 findings)."
     return 0
   else
-    echo "log-hygiene encontró $issues hallazgo(s). Advisory — revisa antes de que el archivo crezca más."
+    echo "log-hygiene found $issues finding(s). Advisory — review before the file grows further."
     return 1
   fi
 }
@@ -128,7 +128,7 @@ cmd_archive() {
     return 2
   fi
   if [ ! -f "$file" ]; then
-    echo "log-hygiene: no existe $file" >&2
+    echo "log-hygiene: $file does not exist" >&2
     return 2
   fi
   shift || true
@@ -138,27 +138,27 @@ cmd_archive() {
     case "$1" in
       --keep) keep="${2:-}"; shift 2 ;;
       --keep=*) keep="${1#*=}"; shift ;;
-      *) echo "log-hygiene: opción desconocida '$1'" >&2; return 2 ;;
+      *) echo "log-hygiene: unknown option '$1'" >&2; return 2 ;;
     esac
   done
   case "$keep" in
-    ''|*[!0-9]*) echo "log-hygiene: --keep debe ser un entero no negativo" >&2; return 2 ;;
+    ''|*[!0-9]*) echo "log-hygiene: --keep must be a non-negative integer" >&2; return 2 ;;
   esac
 
   local total
   total="$(grep -cE '^#{2,3} [0-9]{4}-[0-9]{2}-[0-9]{2}' "$file" || true)"
   if [ "$total" -eq 0 ]; then
-    echo "log-hygiene: $file no tiene entradas con encabezado '## YYYY-MM-DD' o '### YYYY-MM-DD' — no se puede archivar automáticamente." >&2
+    echo "log-hygiene: $file has no entries headed '## YYYY-MM-DD' or '### YYYY-MM-DD' — it cannot be archived automatically." >&2
     return 2
   fi
   if [ "$total" -le "$keep" ]; then
-    echo "log-hygiene: $file tiene $total entrada(s), <= --keep $keep — nada que archivar."
+    echo "log-hygiene: $file has $total entry(ies), <= --keep $keep — nothing to archive."
     return 0
   fi
 
-  echo "log-hygiene: ADVERTENCIA — antes de continuar, verifica manualmente que ninguna"
-  echo "entrada abierta en PENDING_WORK.md o CURRENT_STAGE.md apunte a una fecha dentro"
-  echo "del rango que se va a archivar (esto no se detecta automáticamente)."
+  echo "log-hygiene: WARNING — before continuing, check manually that no open entry"
+  echo "in PENDING_WORK.md or CURRENT_STAGE.md points to a date inside the range"
+  echo "being archived (this is not detected automatically)."
   echo
 
   local dir base stem ext archive_file
@@ -236,7 +236,7 @@ case "${1:-check}" in
   check) cmd_check; exit $? ;;
   archive) shift; cmd_archive "$@"; exit $? ;;
   *)
-    echo "uso: log-hygiene.sh [check] | archive <file> [--keep N]" >&2
+    echo "usage: log-hygiene.sh [check] | archive <file> [--keep N]" >&2
     exit 2
     ;;
 esac

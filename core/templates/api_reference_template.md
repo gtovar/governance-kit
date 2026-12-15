@@ -1,43 +1,43 @@
 # API Reference Template
 
-> Por cada endpoint real, exactamente estas 6 secciones.
-> Prohibido: endpoints "planeados", ejemplos hipotéticos, variables ocultas.
-> Solo endpoints que existen en el código y son reproducibles.
+> For every real endpoint, exactly these 6 sections.
+> Forbidden: "planned" endpoints, hypothetical examples, hidden variables.
+> Only endpoints that exist in the code and are reproducible.
 
-## <Título de la Operación>
+## <Operation Title>
 
-### 1. Método y Ruta
+### 1. Method and Path
 
 ```text
 GET /api/v1/<path>
 ```
 
-### 2. Descripción Breve
+### 2. Short Description
 
-<una o dos frases>
+<one or two sentences>
 
-### 3. Parámetros de Query
+### 3. Query Parameters
 
-| Nombre | Tipo | Requerido | Descripción |
-| ------ | ---- | --------- | ----------- |
-| <...>  | <...> | sí/no     | <...>       |
+| Name | Type | Required | Description |
+| ---- | ---- | -------- | ----------- |
+| <...> | <...> | yes/no  | <...>       |
 
-### 4. Cuerpo de la Solicitud (solo POST/PUT/PATCH)
-
-```json
-{ "field": "value" }
-```
-
-### 5. Cuerpo de la Respuesta (éxito)
+### 4. Request Body (POST/PUT/PATCH only)
 
 ```json
 { "field": "value" }
 ```
 
-### 6. Errores Esperados
+### 5. Response Body (success)
 
-| Status | Error | Causa |
+```json
+{ "field": "value" }
+```
+
+### 6. Expected Errors
+
+| Status | Error | Cause |
 | ------ | ----- | ----- |
 | <...>  | <...> | <...> |
 
-Ejemplos reales basados en tests. Si existe contract test, referenciar su ruta.
+Real examples based on tests. If a contract test exists, reference its path.

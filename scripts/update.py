@@ -68,6 +68,14 @@ CODEX_PAIRS = [
     ("adapters/codex/hooks/governance-update.py", ".codex/hooks/governance-update.py"),
 ]
 
+# Spec Kit pairs follow the project, not an install flag: they apply only while
+# the target has GitHub Spec Kit's `.specify/` directory, so projects without
+# Spec Kit never receive the integration guide through `update`.
+SPEC_KIT_MARKER = ".specify"
+SPEC_KIT_PAIRS = [
+    ("core/integrations/SPEC_KIT_INTEGRATION.md", "docs/SPEC_KIT_INTEGRATION.md"),
+]
+
 
 def collect_pairs(kit_root: Path, target: Path) -> list[tuple[str, str]]:
     pairs = list(BASE_PAIRS)
@@ -75,6 +83,8 @@ def collect_pairs(kit_root: Path, target: Path) -> list[tuple[str, str]]:
         pairs.extend(CLAUDE_PAIRS)
     if (target / CODEX_MARKER).exists():
         pairs.extend(CODEX_PAIRS)
+    if (target / SPEC_KIT_MARKER).is_dir():
+        pairs.extend(SPEC_KIT_PAIRS)
     docs_root = kit_root / "core/docs"
     for doc in sorted(docs_root.rglob("*")):
         if doc.is_file():

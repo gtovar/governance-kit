@@ -295,6 +295,28 @@ queried GitHub and emitted `0.1.1 -> v0.3.0`. The first live run exposed a
 project-root resolution error; the corrected installed-entrypoint regression
 requires a successful release notice, not merely a generic failure message.
 
+**UNRELEASED — Spec Kit coexistence and English-only artifacts** (found while
+installing the kit into Prisma v3, a GitHub Spec Kit project):
+- `bin/install.sh` detects `.specify/` and installs
+  `docs/SPEC_KIT_INTEGRATION.md` (source `core/integrations/`), which says which
+  framework governs what and how to adopt the kit. `install.sh update` adds or
+  refreshes it only while `.specify/` exists. The constitution routes Spec Kit
+  projects to it.
+- The installer warns when an existing `AGENTS.md` it did not install keeps the
+  kit constitution inactive; before, the skip was silent and the install inert.
+- `doc-health.sh` checks absolute links as absolute paths (they were reported
+  broken even when the file existed) and exempts `.specify/templates/`.
+- English-only rule: `doc-health.sh` and `log-hygiene.sh` messages, the Claude
+  adapter, policy headers and sections, reviewer lens names, two templates, the
+  `PROJECT_STATE.md` placeholders and the pre-commit comments were in Spanish.
+  Tests that matched the old messages were updated.
+- Left open: `decision-expander` is still written in Spanish and declares Spanish
+  output by design; the constitution keeps the Spanish truth labels (`HECHO`,
+  `HIPÓTESIS`…) and the "si toco X" heading; template file names such as
+  `cerrar_historia.md` stay, because renaming them breaks installed manifests;
+  the agreed trigger phrase "revisa lógica" is kept verbatim. Version bump and
+  release are pending the owner's decision.
+
 **v0.6.4 — Git LFS in the branch retirement procedure**:
 `docs/git_hygiene.md` now tells agents to check for Git LFS files before retiring
 a non-integrated branch: a bundle holds only their pointers, so their contents

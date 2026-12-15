@@ -40,7 +40,35 @@ class DocHealthTest(unittest.TestCase):
             self.installed_project(root)
             result = self.run_script(root)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            self.assertIn("OK — doc-health limpio", result.stdout)
+            self.assertIn("OK — doc-health clean", result.stdout)
+
+    def test_absolute_link_to_existing_file_passes(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir, tempfile.TemporaryDirectory() as outside_dir:
+            root = Path(temp_dir)
+            self.installed_project(root)
+            target = Path(outside_dir) / "brand.md"
+            target.write_text("# Brand\n")
+            self.write(root, "docs/kept.md", f"# Kept\n\n[brand]({target})\n")
+            result = self.run_script(root)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_absolute_link_to_missing_file_is_reported(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            self.installed_project(root)
+            missing = root / "nowhere/missing.md"
+            self.write(root, "docs/kept.md", f"# Kept\n\n[gone]({missing})\n")
+            result = self.run_script(root)
+            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+            self.assertIn(f"BROKEN LINK: docs/kept.md -> {missing}", result.stdout)
+
+    def test_spec_kit_templates_need_no_index_entry(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            self.installed_project(root)
+            self.write(root, ".specify/templates/spec-template.md", "# Spec template\n")
+            result = self.run_script(root)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_unbalanced_fence_is_reported(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -49,7 +77,7 @@ class DocHealthTest(unittest.TestCase):
             self.write(root, "docs/broken.md", BROKEN_FENCE)
             result = self.run_script(root)
             self.assertEqual(result.returncode, 1, result.stdout)
-            self.assertIn("FENCE DESBALANCEADO: docs/broken.md", result.stdout)
+            self.assertIn("UNBALANCED FENCE: docs/broken.md", result.stdout)
 
     def test_ignore_entry_with_spaces_excludes_only_that_path(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -61,7 +89,7 @@ class DocHealthTest(unittest.TestCase):
             result = self.run_script(root)
             # The spaced entry must not turn the whole run into a false "clean".
             self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
-            self.assertIn("FENCE DESBALANCEADO: docs/broken.md", result.stdout)
+            self.assertIn("UNBALANCED FENCE: docs/broken.md", result.stdout)
             self.assertNotIn("a b.md", result.stdout)
 
     def test_ignore_entry_with_spaces_alone_keeps_a_clean_run_clean(self) -> None:

@@ -1,24 +1,24 @@
 # PROJECT_STATE — Frontend Extension Template
 
-> Extensión específica de frontend para `PROJECT_STATE.md`.
-> La estructura base y las reglas duras viven en `project_state_fill_guide.md` (el contrato primario).
-> Este archivo define SOLO las expectativas específicas del frontend.
+> Frontend-specific extension for `PROJECT_STATE.md`.
+> The base structure and hard rules live in `project_state_fill_guide.md` (the primary contract).
+> This file defines ONLY the frontend-specific expectations.
 
-## Frontend-Specific Expectations (Sección 3 del PROJECT_STATE)
+## Frontend-Specific Expectations (PROJECT_STATE section 3)
 
-La sección "Component-by-Component Technical State" para un frontend debe cubrir:
+For a frontend, the "Component-by-Component Technical State" section must cover:
 
 - Application shell and navigation.
 - Screens and shared components.
 - API client and environment configuration.
-- State management approach (si aplica).
-- Test status: unit (componentes) + integration (API client) + E2E (flujos críticos) cuando existan.
+- State management approach (if applicable).
+- Test status: unit (components) + integration (API client) + E2E (critical flows) when they exist.
 
-## User Story Status (Sección 4)
+## User Story Status (section 4)
 
-Cada HU frontend usa exactamente el mismo bloque de estado compartido
+Each frontend user story uses exactly the same shared status block
 (`Status` / `Evidence` / `Open items` / `Technical risks` / `Recent change`)
-definido en `project_state_fill_guide.md`.
+defined in `project_state_fill_guide.md`.
 
 ## Update Triggers
 

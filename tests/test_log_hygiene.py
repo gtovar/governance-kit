@@ -50,7 +50,7 @@ class LogHygieneTest(unittest.TestCase):
             root = Path(temp_dir)
             result = self.run_script(root)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            self.assertIn("OK — log-hygiene limpio", result.stdout)
+            self.assertIn("OK — log-hygiene clean", result.stdout)
 
     def test_check_flags_oversized_project_state(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -58,7 +58,7 @@ class LogHygieneTest(unittest.TestCase):
             (root / "PROJECT_STATE.md").write_text("line\n" * 401)
             result = self.run_script(root, "check")
             self.assertEqual(result.returncode, 1)
-            self.assertIn("PROJECT_STATE.md EXCEDE", result.stdout)
+            self.assertIn("PROJECT_STATE.md EXCEEDS", result.stdout)
 
     def test_check_flags_oversized_readme_reentry(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -66,7 +66,7 @@ class LogHygieneTest(unittest.TestCase):
             (root / "README_REENTRY.md").write_text("line\n" * 301)
             result = self.run_script(root, "check")
             self.assertEqual(result.returncode, 1)
-            self.assertIn("README_REENTRY.md EXCEDE", result.stdout)
+            self.assertIn("README_REENTRY.md EXCEEDS", result.stdout)
 
     def test_check_flags_oversized_pending_work(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -76,7 +76,7 @@ class LogHygieneTest(unittest.TestCase):
             (docs / "PENDING_WORK.md").write_text("line\n" * 301)
             result = self.run_script(root, "check")
             self.assertEqual(result.returncode, 1)
-            self.assertIn("docs/PENDING_WORK.md EXCEDE", result.stdout)
+            self.assertIn("docs/PENDING_WORK.md EXCEEDS", result.stdout)
 
     def test_check_flags_oversized_sprint_log_and_recommends_archive(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -84,7 +84,7 @@ class LogHygieneTest(unittest.TestCase):
             (root / "Sprint_Log.md").write_text("line\n" * 1501)
             result = self.run_script(root, "check")
             self.assertEqual(result.returncode, 1)
-            self.assertIn("Sprint_Log.md EXCEDE el umbral de archivado", result.stdout)
+            self.assertIn("Sprint_Log.md EXCEEDS the archive threshold", result.stdout)
             self.assertIn("log-hygiene.sh archive Sprint_Log.md", result.stdout)
 
     def test_check_flags_learning_inbox_entry_count(self) -> None:
@@ -98,7 +98,7 @@ class LogHygieneTest(unittest.TestCase):
             )
             result = self.run_script(root, "check")
             self.assertEqual(result.returncode, 1)
-            self.assertIn("LEARNING_CAPTURE_INBOX.md EXCEDE 20 entradas", result.stdout)
+            self.assertIn("LEARNING_CAPTURE_INBOX.md EXCEEDS 20 entries", result.stdout)
 
     def test_check_healthy_files_stay_clean(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -145,7 +145,7 @@ class LogHygieneTest(unittest.TestCase):
 
             result = self.run_script(root, "archive", "Sprint_Log.md", "--keep", "20")
             self.assertEqual(result.returncode, 0)
-            self.assertIn("nada que archivar", result.stdout)
+            self.assertIn("nothing to archive", result.stdout)
             self.assertEqual(log.read_text(), original)
             self.assertFalse((root / "Sprint_Log_ARCHIVE.md").exists())
 

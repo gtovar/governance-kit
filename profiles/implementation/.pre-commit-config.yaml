@@ -1,6 +1,6 @@
 # pre-commit config — governance-kit implementation profile.
-# Instalar con: pre-commit install
-# Los hooks son deterministas; si uno no puede ejecutarse de forma confiable, no debe bloquear (fail-open).
+# Install with: pre-commit install
+# The hooks are deterministic; a hook that cannot run reliably must not block (fail-open).
 
 repos:
   - repo: local
@@ -8,7 +8,7 @@ repos:
       - id: governance-doc-health
         name: governance doc-health
         # Deterministic gate: doc integrity (fences/links/ghost docs) blocks the commit.
-        entry: bash -c 'bash scripts/doc-health.sh; rc=$?; [ "$rc" = 0 ] || { echo "doc-health: hallazgos — corregir antes de commitear"; exit 1; }'
+        entry: bash -c 'bash scripts/doc-health.sh; rc=$?; [ "$rc" = 0 ] || { echo "doc-health: findings — fix them before committing"; exit 1; }'
         language: system
         pass_filenames: false
         stages: [pre-commit]
@@ -41,7 +41,7 @@ repos:
       - id: check-added-large-files
         args: ['--maxkb=5000']
 
-  # Python (descomentar si el proyecto usa Python):
+  # Python (uncomment if the project uses Python):
   # - repo: https://github.com/astral-sh/ruff-pre-commit
   #   rev: v0.9.0
   #   hooks:
@@ -49,7 +49,7 @@ repos:
   #       args: ['--fix']
   #     - id: ruff-format
 
-  # Frontend (descomentar si el proyecto usa JS/TS):
+  # Frontend (uncomment if the project uses JS/TS):
   # - repo: https://github.com/pre-commit/mirrors-prettier
   #   rev: v4.0.0-alpha.8
   #   hooks:

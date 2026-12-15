@@ -1,9 +1,9 @@
 # CLAUDE.md — Claude Code adapter
 
-Este archivo es un **adaptador**, no la constitución. La verdad canónica vive en `AGENTS.md` y `docs/process/`.
+This file is an **adapter**, not the constitution. Canonical truth lives in `AGENTS.md` and `docs/process/`.
 
-Al iniciar sesión: leer `AGENTS.md` y seguir el orden canónico de su sección **Start here**.
+At session start: read `AGENTS.md` and follow its **Start here** order.
 
-No duplicar aquí ninguna regla; si algo falta, está en el canon. Si un documento de este proyecto dice algo que contradice a `AGENTS.md`, gana `AGENTS.md` y se corrige el documento.
+Do not duplicate rules here; anything missing belongs in the canon. If a project document contradicts `AGENTS.md`, `AGENTS.md` wins and the document is corrected.
 
-Los hooks de sesión (`.claude/settings.json`) cargan `CURRENT_STAGE.md` al inicio y corren `doc-health.sh` al cerrar — advisory, nunca bloquean por su cuenta.
+The session hooks (`.claude/settings.json`) print `CURRENT_STAGE.md` at start and run `doc-health.sh` at close. They are advisory and never block on their own.

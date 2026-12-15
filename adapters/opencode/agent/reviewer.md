@@ -26,7 +26,7 @@ For the work under review, verify:
 9. **Useful comments**: do added comments explain why rather than restate code?
 10. **Engineering baseline**: does the code comply with `docs/good_practices.md` (naming, structure, SOLID, error handling, testing)? Flag concrete violations with `file:line`.
 11. **Handoff**: if reviewing a session close, verify the close ritual in `docs/session_rituals.md` and the handoff obligations in `AGENTS.md` were followed.
-12. **Repo health lens (5 dimensions)**: evaluate the change against — (a) Correctitud: does it work, are key tests passing or explained; (b) Coherencia arquitectónica: do names reflect responsibilities, are layers and contracts consistent; (c) Mantenibilidad: is it modular and conventionally structured, would changing it break unrelated things silently; (d) Seguridad/privacidad: secrets out of the repo, **no PII in logs/screenshots/fixtures**, least-privilege credentials; (e) Operabilidad: reproducible instructions, useful logs, sane local setup.
+12. **Repo health lens (5 dimensions)**: evaluate the change against — (a) Correctness: does it work, are key tests passing or explained; (b) Architectural coherence: do names reflect responsibilities, are layers and contracts consistent; (c) Maintainability: is it modular and conventionally structured, would changing it break unrelated things silently; (d) Security/privacy: secrets out of the repo, **no PII in logs/screenshots/fixtures**, least-privilege credentials; (e) Operability: reproducible instructions, useful logs, sane local setup.
 
 ## Output format
 

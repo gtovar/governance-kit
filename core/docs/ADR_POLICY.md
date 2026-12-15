@@ -1,7 +1,7 @@
 # ADR Policy
 
-> **Vehículo**: enrutada desde la constitución ante decisiones arquitectónicas + skill `documentation-governance` (clasificación ADR vs DDR vs ninguno).
-> **Autoridad**: normativa.
+> **Vehicle**: routed from the constitution for architectural decisions + skill `documentation-governance` (ADR vs DDR vs none classification).
+> **Authority**: normative.
 
 > This file is part of the active governance system. It defines when an ADR is valid, when a DDR is enough, and what evidence is required before an ADR can exist.
 
