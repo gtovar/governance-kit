@@ -91,6 +91,9 @@ class InstallUpdateIntegrationTest(unittest.TestCase):
             screen_pattern_library = "docs/SCREEN_PATTERN_LIBRARY.md"
             screen_files = [
                 (playbook, f"core/{playbook}"),
+                ("docs/SCREEN_MISSIONS.json", "core/docs/SCREEN_MISSIONS.json"),
+                ("docs/SCREEN_VISUAL_TREATMENTS.md", "core/docs/SCREEN_VISUAL_TREATMENTS.md"),
+                ("docs/SCREEN_INTERACTION_PATTERNS.md", "core/docs/SCREEN_INTERACTION_PATTERNS.md"),
                 (screen_pattern_library, f"core/{screen_pattern_library}"),
                 (screen_template, "core/templates/screen_brief_template.md"),
             ]

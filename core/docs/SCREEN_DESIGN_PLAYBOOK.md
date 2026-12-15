@@ -10,7 +10,28 @@ This document is the source of truth for the reusable screen workflow. Other doc
 
 Ask the agent to prepare, continue, build, or review a named screen or user task using this playbook. Provide the project or repository that owns the requirements and the intended destination if they differ.
 
-Start with [the screen brief template](templates/screen_brief_template.md), or add the missing screen-specific sections to the project's existing specification. Keep one authoritative description of each rule. Link to the original when permitted. For a narrow change, record the affected task, constraints, changed states, and applicable checks in the existing work item. A change limited to typography or spacing can use the existing screen specification and a focused visual and interaction check.
+Start with the [32 original screen missions](SCREEN_MISSIONS.json). Open or reuse the
+request's [local record](#inspect-a-request-across-agents). Before selecting a
+layout or building, review all 32 missions for this request. Record the intended
+work, existing evidence, pending dependencies, or a reason for exclusion. A
+mission can adapt an existing artifact when it answers the same question.
+Keep the original mission number. Work on the applicable missions in dependency
+order within the authorized phase and update their entries as evidence changes.
+
+Use the five activities below to carry out the missions. Use the pattern library
+for mission 18, the [interaction index](SCREEN_INTERACTION_PATTERNS.md) for
+mission 14, the brief or owning specification for mission 17, and the
+[visual treatment catalog](SCREEN_VISUAL_TREATMENTS.md) and comparable sketches
+for mission 26. Kit distribution and release
+missions apply when the request covers those outcomes. Independent review and
+evaluation keep their actual status until the required evidence exists.
+
+Use the [screen brief template](templates/screen_brief_template.md), or add the
+relevant sections to the owning specification. Keep one authoritative
+description of each rule. For narrow changes, record the mission dispositions
+in the existing work item or trace. Reuse the existing specification for work
+already covered by its evidence. A typography or spacing change may need only
+a focused visual and interaction check.
 
 When the owner supplies a screen-construction brief or program, treat it as an explicit input alongside this playbook. Before implementation, identify its applicable activities and required evidence in the work record. Cite the artifacts or sources available to execute them. For any required activity that cannot be executed, tell the owner which instruction is affected, what evidence or capability is missing, and what consequence that has for the result. Keep the affected work pending if continuing would require a change to the agreed scope. Record actual use and its evidence at handoff. Explain any incomplete activities and any scope-based exclusions.
 
@@ -20,7 +41,7 @@ When the owner supplies a screen-construction brief or program, treat it as an e
 - Describe who is acting, what brings them to the screen, which decision or action it serves, and what observable result makes the task complete.
 - Map the domain records and their relationships where they affect the task. Identify which record the person starts from, which record they inspect, which record changes or is created, and which evidence drives the decision. Use those relationships to propose information groups and determine the order in which the person needs them.
 - For consequential behavior, record a source identifier and location, whether the rule is confirmed, and whether it carries over to the destination. Mark proposed choices and open decisions explicitly.
-- When a material flow or placement decision is open, inspect how comparable products handle the same user problem. Record the pattern observed, the difference in operating context or domain rules, and what the example supports for this project. Mark missing references or user evidence as such.
+- When a material flow or placement decision is open, inspect how comparable products handle the same user problem. Cite the exact screen, state, or official example and attach a shareable capture when available. Record what was observed, what transfers to this project, and which differences affect the comparison. Identify missing references or user evidence.
 - Ask for information only after checking the available sources. For each material question, state the missing fact, its effect on the workflow, and a recommendation when the evidence supports one. Draft unaffected parts while an answer is pending. Keep a material uncertainty about a permission, state change, or business rule out of implementation until resolved or excluded from the approved scope.
 
 **Ready to map the flow when** the actor, task, outcome, scope, and missing material decisions can be identified from the brief.
@@ -29,8 +50,11 @@ When the owner supplies a screen-construction brief or program, treat it as an e
 
 - Trace the happy path and the relevant exception paths from entry to exit. For each step, identify the actor, information needed to decide, available action, and resulting visible state.
 - Propose surfaces and flows that fit the task evidence. When placement or grouping is materially open, show the viable alternatives, including a new surface when it serves an evidenced need. Compare them against the same representative scenarios, content, viewport sizes, and domain rules. Explain how each supports entry, information hierarchy, decisions, recovery, and return to work.
-- Derive the task criteria before consulting the [screen pattern library](SCREEN_PATTERN_LIBRARY.md). Evaluate the entry surface and the task surface separately when people first need to identify a record. Carry forward relevant fit criteria and evidence limits. Add project-specific alternatives or combinations where the task warrants them.
-- Sketch only enough to resolve placement, hierarchy, and navigation. Use a wireflow when actions change the content or layout within a view. Use an interactive prototype when the main uncertainty depends on trying an interaction.
+- Derive task criteria before using the [screen pattern library](SCREEN_PATTERN_LIBRARY.md). For mission 18, scan the applicable options for entry, task, recovery, and outcome in its surface, layout, and component indexes. Record the viable candidates, deciding criteria, and why options fit or fail. Consider a combination or new structure when the indexed options leave a documented gap. For a narrow change, cite the existing choice and the affected part of the task.
+- Before sketching, name the layout candidates, visual treatments, components, and planned interactions to compare. Link the resulting choices to missions 18, 26, and 14 respectively. In the handoff, put the proposed or approved layout and its reason before the comparison. Use labeled callouts and a text key to locate the components, placement, treatment, and interactions in the images.
+- For each decision-critical region, identify the information or action it must support, then select the components and states to show. Start with the destination's design system or existing screens. If no documented component fits, consult the [component selection guide](SCREEN_PATTERN_LIBRARY.md#select-components-for-the-task) and identify the adaptation or new component as a proposal. Confirm consequential rules with the project owner or an authoritative project source.
+- Start with static image sketches when a decision concerns visual placement, grouping, or hierarchy. Use the same representative content, states, viewport sizes, and component definitions across layout options. Vary a component when it is the decision under comparison. Specify labels, contents, and visible states before sketching, then inspect the result against those choices. Attach the images with readable labels and the decisions they support.
+- Use a wireflow to show how actions change the content or layout. Use an interactive prototype when the decision depends on trying behavior such as navigation, focus, recovery, or responsive reflow. Verify implemented screens in their intended environment.
 - Map applicable states such as loading, empty, disabled, insufficient access, validation error, success, and recoverable failure. For material transitions, describe which state is preserved, how the user can recover, and how repeats behave when they matter.
 - Present the options that satisfy the task and explain their merits and evidence limits before applying preferences about reuse, time, cost, or effort. Keep options visible if they require new work or components. Apply those preferences only when the owner elects to use them, after seeing the task-fit comparison. Record the selected option, the deciding criteria, and what the owner trades away. An evidence-backed recommendation can accompany the options while the decision is open.
 
@@ -38,7 +62,7 @@ When the owner supplies a screen-construction brief or program, treat it as an e
 
 ## 3. Specify the interface and prepare the handoff
 
-- Map each region and interaction to the target project's components, tokens, layout, and copy conventions. Justify any gap that calls for a new component or pattern.
+- Map each region and interaction to the target project's components, tokens, layout, and copy conventions. For a new or adapted component, record the role, source or local precedent, applicable variants, interaction, and acceptance check. A native element can serve as the project implementation when it meets those requirements.
 - Specify observable behavior. Include conditional content, behavior at supported viewport sizes, keyboard order and focus transitions, error feedback, and motion preferences where applicable. Identify the accessibility criteria relevant to the task.
 - Identify the applicable data source, permissions, and calls or state changes. Keep design artifacts, fixtures, simulations, and live system behavior identifiable. For a cross-project handoff, label which requirements carry over, which are adapted, and which are outside the target scope. Include only information and assets the destination can retain. Use synthetic fixtures for a shareable demo.
 - For date-sensitive tasks, distinguish the effective or selected date from the time the operation is recorded or evaluated. Cite the source's timezone and boundary rules when they change the result. For calculated results, distinguish a known zero from an unavailable answer.
@@ -63,7 +87,7 @@ For an independent handoff, give the receiving agent the destination and the bri
 - Assess accessibility against the selected criteria. Use manual checks for behavior such as focus and recovery that needs interaction. Report the criteria and coverage observed.
 - When claiming usability validation, observe a representative user attempting the agreed task and record what they could complete, where they needed help, and any remaining questions.
 - Record implementation status, technical verification, and user validation as separate outcomes. State the limits of the evidence, including checks run with fixtures or only in a subset of browsers, themes, or viewports. Link the result from the project's existing work record.
-- Deliver a screen construction record for each new screen or material flow change. Keep it in the brief, verification record, or existing work item and link it in the handoff. Trace the applied playbook steps and key decisions to their sources. Include the domain and vocabulary, comparable workflows used, alternatives considered, and how the selected grouping, visual hierarchy, controls, and interaction follow from the evidence. Identify project conventions, adaptations and assumptions, and attach rendered before/after evidence where an earlier screen exists and useful captures of the new work. Mark unperformed checks and open decisions explicitly. For a narrow change, a short entry with the relevant evidence is sufficient.
+- Deliver a screen construction record for each new screen or material flow change. Keep it in the brief, verification record, or existing work item and link it in the handoff. For material choices, show the source, criterion, alternatives or tradeoff, decision, artifact, and verification status. Give books and professional methods a locator such as author and chapter or section. Distinguish domain rules, design precedents, and verification evidence. Explain the adaptation and its limits. Attach useful rendered captures, including before and after evidence when an earlier screen exists. Mark unperformed checks and open decisions explicitly. For a narrow change, a short entry with the relevant evidence is sufficient.
 
 Keep source rules with the domain owner and the screen's code, construction record, and rendered evidence with the project delivering it. For kit examples, use independently authored content or cite public references with their scope. Generalize pilot findings before incorporating them into shared methodology.
 
@@ -90,6 +114,94 @@ Read existing specifications, clarifications, contracts, and plans as inputs. Id
 ## Basis for the workflow
 
 - Human-centred design and iterative evaluation inform task discovery and review. The ordering and exit conditions in this playbook are Governance Kit decisions. [ISO 9241-210 overview](https://www.iso.org/standard/77520.html) · [Design Council Double Diamond](https://www.designcouncil.org.uk/resources/framework-for-innovation/)
-- Information architecture and wireflows inform screen structure, hierarchy, and dynamic interactions. [The Elements of User Experience](https://www.pearson.com/en-us/subject-catalog/p/Garrett-Elements-of-User-Experience-The-User-Centered-Design-for-the-Web-and-Beyond-2nd-Edition/P200000000272?view=educator) · [NN/g wireflows](https://www.nngroup.com/articles/wireflows/)
-- Component decomposition and explicit states inform implementation. The destination owns its technology and component choices. [Thinking in React](https://react.dev/learn/thinking-in-react) · [Storybook component-driven example](https://storybook.js.org/tutorials/intro-to-storybook/react/en/simple-component)
+- Information architecture and wireflows inform screen structure, hierarchy, and dynamic interactions. [Jesse James Garrett, The Elements of User Experience, chapters 5–6](https://www.pearson.com/en-us/subject-catalog/p/Garrett-Elements-of-User-Experience-The-User-Centered-Design-for-the-Web-and-Beyond-2nd-Edition/P200000000272?view=educator) · [Page Laubheimer, Wireflows](https://www.nngroup.com/articles/wireflows/)
+- Reusable parts and page composition inform component selection and implementation. The destination owns its technology and component choices. [Brad Frost, Atomic Design, chapter 2](https://atomicdesign.bradfrost.com/chapter-2/) · [GOV.UK component guidance and examples](https://design-system.service.gov.uk/components/) · [Thinking in React](https://react.dev/learn/thinking-in-react) · [Storybook component-driven example](https://storybook.js.org/tutorials/intro-to-storybook/react/en/simple-component)
 - Accessibility criteria and task observation inform verification and usability validation. Conformance and usability claims depend on the actual evaluation scope and results. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [GOV.UK moderated usability testing](https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing)
+
+## Inspect a request across agents
+
+Recognize a request to design, build, or review a screen from the person's ordinary
+message. As part of handling that request, reuse its host-supplied trace ID or start
+a local record with `python3 scripts/screen_trace.py start "Title" --request "Plain-language task"`.
+Keep the request in the person's language and omit private details. Start a separate
+record for a different task. Continue with the same ID when revising the original task.
+This workflow belongs to the agent handling the conversation. Update the controls as
+work proceeds. Before handoff run
+`python3 scripts/screen_trace.py summary ID "What was requested, what happened, and what remains open"`
+in the reader's language, generate the view, and share its absolute path with
+`#request-ID` to open that request directly. Runtime instrumentation adds independently
+observed events when available.
+
+Run `python3 scripts/screen_trace.py missions ID` at the start to inspect the
+32 missions for that request. Record each disposition with
+`python3 scripts/screen_trace.py mission ID 18 pending "Compare the applicable patterns"`.
+Use `pending` for planned work, `in-progress` for work underway, `completed` for
+applied work, `partial` for limited evidence, `not-applicable` with a reason,
+and `blocked` for a mission whose unmet prerequisite stops progress.
+Applied and partial entries require evidence. For a batch, pass
+`missions ID --record-from PATH` with a JSON list of objects containing
+`mission`, `state`, `note`, and `evidence`. Use mission numbers such as `"18"`.
+Use the same record for subsequent findings. Reserve human review status for explicit review.
+
+The experimental adapter path for testing hook capture uses the `screen-trace ` prefix
+in an installed Git project with enabled, trusted hooks. Customized hook files require
+an explicit merge. When a hook supplies an ID without a task description, use
+`start "Title" --id ID --request "Plain-language task"` to describe it without creating another record.
+Umbral's host capture currently uses the same prefix in work mode
+with a configured project folder. The agent-led workflow applies to ordinary prompts
+with or without those adapters.
+
+Record changes as they occur with
+`python3 scripts/screen_trace.py mark ID CONTROL STATE "Finding or reason" --evidence "relative/path#section"`.
+Use pending, in-progress, blocked, completed or not-applicable. Reserve --reviewed for an explicit human review.
+Use a short reference that another person can locate. Do not put private content in titles or notes.
+
+| Control | Question and expected evidence |
+| --- | --- |
+| task | Who needs what outcome? Reuse current research or investigate the unknown context before specifying the screen. |
+| rules | Which source authorizes the behavior? Record consequential unresolved decisions as blocked. |
+| flow | How does the actor enter, decide, recover and exit? Link the scenario or wireflow. |
+| alternatives | Is placement materially open? Compare viable surfaces on the same task or explain the existing decision. |
+| brief | Can a receiver find the behavior and owning sources? Link the destination brief. |
+| acceptance | What observable outcomes distinguish success, denial and recovery? Link the scenarios. |
+| implementation | Which revision or artifact implements the agreed behavior? |
+| checks | Which scenarios actually passed in which environment? Link the verification record. |
+| user-observation | What happened when a representative person tried it? If outside scope, record the reason and limit the usability claim. |
+
+Run `python3 scripts/screen_trace.py view` and open the printed local HTML file.
+Regenerate it after new events. Umbral reads the same project history on page load.
+The viewer opens on one saved request. Its activity list follows the recorded
+entries for that request. The playbook checklist shows current coverage, including
+controls with no recorded work.
+Use the pattern library and the visual treatment and interaction references
+to assess relevant options. When a layout decision is material, attach labeled comparisons and source
+captures with `python3 scripts/screen_trace.py artifact ID "Label" "local/path#section"`.
+Compare the same fixture and interruption at the relevant widths. Record why the
+proposed layout fits the task and the circumstances that would favor another.
+Identify which captures document external examples and which show the project's
+own work. The local viewer links to artifacts inside the project.
+When a screen decision changes, reconcile the links and artifacts for that
+request before handoff. Keep the current design, specification, and
+verification limits consistent. Give superseded artifacts a clear historical
+label and move them to previous versions with
+`python3 scripts/screen_trace.py artifact ID "Label" "local/path#section" --archive`.
+Keep their evidence references available to the work and mission history.
+Each request retains its own history when a decision reopens. A completed entry records a claim
+and a reference. Runtime events only establish the observed action. Events without a stable
+session and turn pair are left unattributed after prompt submission. Raw prompts, tool arguments
+and output are omitted by hooks. The local ledger is editable by the project's user.
+
+For a CLI run with direct runtime capture, use
+`python3 scripts/screen_trace.py run-codex "Short title" "Screen task"` from an installed Git project.
+The local reader records turn and command lifecycle events with exit codes. It prints the agent's
+messages to the terminal. Generate the viewer with the view command after the run.
+
+Before declaring a brief ready, run `python3 scripts/screen_trace.py check ID --before-build --record`.
+New requests report unassessed or blocked missions alongside unresolved design
+controls. Planned post-build work can remain visible without blocking the
+pre-build check. A consequential prerequisite must be recorded as blocked.
+The recorded result is a system observation. Identify any unresolved prerequisite
+and explain its effect in the viewer. Continue draft work that the missing information
+does not affect.
+At delivery run `python3 scripts/screen_trace.py check ID`. A nonzero exit lists unresolved
+controls. The check validates recorded coverage. Review the cited evidence for adequacy.

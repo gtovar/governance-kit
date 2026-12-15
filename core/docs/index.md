@@ -23,7 +23,10 @@
 - [DEVELOPMENT_WORKFLOW.md](process/DEVELOPMENT_WORKFLOW.md) — how work advances
 - `SPEC_KIT_INTEGRATION.md` — installed only in projects that use GitHub Spec Kit (`.specify/`): which framework governs what, and how to adopt the kit
 - [SCREEN_DESIGN_PLAYBOOK.md](SCREEN_DESIGN_PLAYBOOK.md) — how to design, hand off, build, and verify a screen or user-facing flow
-- [SCREEN_PATTERN_LIBRARY.md](SCREEN_PATTERN_LIBRARY.md) — compare record pages, modal dialogs, embedded sections, and work queues using independent examples
+- [SCREEN_MISSIONS.json](SCREEN_MISSIONS.json) — original 32 mission identifiers and prompts for assessing each screen request
+- [SCREEN_PATTERN_LIBRARY.md](SCREEN_PATTERN_LIBRARY.md) — compare surface patterns, layouts, and components using independent examples
+- [SCREEN_VISUAL_TREATMENTS.md](SCREEN_VISUAL_TREATMENTS.md) — choose and check the visual treatment of a screen and its states
+- [SCREEN_INTERACTION_PATTERNS.md](SCREEN_INTERACTION_PATTERNS.md) — compare behavior, feedback, focus, and recovery by task
 
 ## Templates (reusable)
 

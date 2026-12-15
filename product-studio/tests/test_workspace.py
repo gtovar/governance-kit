@@ -53,6 +53,30 @@ class WorkspaceIntegrationTest(unittest.TestCase):
         self.assertEqual(status, 201)
         return project
 
+    def test_screen_work_and_view_share_request_id_and_runtime_history(self):
+        project = self.project('Screens')
+        with tempfile.TemporaryDirectory() as workspace:
+            base = f"/api/projects/{project['id']}"
+            self.request('PATCH', base, {'workspace': workspace})
+            stream = '\n'.join(json.dumps(event) for event in [
+                {'type': 'turn.started'},
+                {'type': 'item.completed', 'item': {'type': 'agent_message', 'text': 'Ready'}},
+                {'type': 'turn.completed'}])
+            result = studio.subprocess.CompletedProcess([], 0, stdout=stream, stderr='')
+            with patch.object(studio.shutil, 'which', return_value='codex'), patch.object(
+                    studio.subprocess, 'run', return_value=result):
+                status, updated = self.request('POST', base + '/chat',
+                                               {'mode': 'work', 'message': 'screen-trace Verify equipment'})
+            self.assertEqual(status, 200)
+            connection = http.client.HTTPConnection('127.0.0.1', self.port, timeout=5)
+            connection.request('GET', base + '/screen-trace')
+            response = connection.getresponse()
+            page = response.read().decode()
+            connection.close()
+            self.assertEqual(response.status, 200)
+            self.assertIn(updated['messages'][0]['id'], page)
+            self.assertIn('turn.completed', page)
+
     def test_project_records_are_isolated_and_editable(self):
         one, two = self.project('One'), self.project('Two')
         status, updated = self.request('POST', f"/api/projects/{one['id']}/records", {

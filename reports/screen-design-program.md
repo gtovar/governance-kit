@@ -132,3 +132,77 @@ The [work queue pattern](../core/docs/SCREEN_PATTERN_LIBRARY.md#work-queue) inco
 - **Acceptance:** The library and playbook remain installable. Fresh installations contain independent examples and neither the original pilot files nor private project references. Existing installations and any previously distributed copies require separate inventory.
 
 **Verification, 2026-12-05.** Fresh installs of foundation, implementation, and production with both adapters delivered the playbook, library, and template byte-for-byte. The installed trees had no pilot images, reports directory, or matching project references. Document health passed in each install. The repository suite passed 84 tests and 3 subtests. The displaced originals were verified byte-for-byte in the private archive before removal from the working tree.
+
+## Decision review for screen composition and component selection
+
+- **Verified context and limits.** The kit ships four screen-level examples, a
+  brief, and an evidence viewer. A consuming project can already own a design
+  system, an inventory of native elements, or both. The kit has no cross-project
+  component implementation. A static image can illustrate wording and state
+  but cannot establish focus, authorization, or recovery behavior.
+- **Inference and variables.** The recurring gap is choosing a component and
+  knowing why it fits. The decision depends on task priority, existing
+  components, applicable states, and whether the expected outcome is visible
+  in an image or requires an interaction. A useful hypothesis is that the
+  handoff can retain this choice in the existing brief.
+- **Options and risks.** A shared implementation library would add coupling
+  before a cross-project consumer has been demonstrated. A larger structural
+  catalog would provide examples while leaving control behavior unresolved.
+  Starting with destination components and a small reference guide lets
+  projects compose known patterns or compare a new one. The cost of leaving
+  selection implicit is inconsistent mockups. The cost of overpromising is
+  treating a drawing or an external example as proof of product behavior.
+- **Plan P0.** Update the installed playbook, pattern library, and brief.
+  Use the approval and design-record cases to check that a reader can find the
+  source, select a component, specify the image state and behavior, and retain
+  domain questions without adding a new implementation dependency.
+- **Evaluation of P0.** The cases exercise different needs: an unresolved
+  consequential action and an optional explanation in a read-only record.
+  They can establish documentation coverage. A separate supervised
+  handoff with a new project would be needed before promoting the guidance to
+  a shared framework.
+
+**Documentation walkthrough.** The [component selection guide](../core/docs/SCREEN_PATTERN_LIBRARY.md#select-components-for-the-task)
+was applied to two existing prototypes using the [playbook](../core/docs/SCREEN_DESIGN_PLAYBOOK.md)
+and [brief template](../core/templates/screen_brief_template.md).
+
+| Case | Source and criterion | Decision and observable result | Limit |
+| --- | --- | --- | --- |
+| Approval review with changed evidence | Garrett, *The Elements of User Experience*, chapters 5–6, connects the task to information structure. USWDS Alert guidance gives an interruption a next step. Jira documents a split preview that can expand for more detail. [Publisher contents](https://www.pearson.com/en-us/subject-catalog/p/Garrett-Elements-of-User-Experience-The-User-Centered-Design-for-the-Web-and-Beyond-2nd-Edition/P200000000272?view=educator) · [USWDS Alert](https://designsystem.digital.gov/components/alert/) · [Jira preview](https://support.atlassian.com/jira-software-cloud/docs/preview-work-items-in-jira-search-and-the-list-view/) | The dedicated and split sketches retain the same record identifier, current evidence version, visible update warning, and unresolved approval state. The review proposal favors the dedicated layout for reading evidence. | The evidence and policy states are synthetic. The visual example supports comparison, while permission and recovery require project sources and integrated checks. |
+| Open a construction record in the viewer | GOV.UK Details places secondary content behind a disclosure. The WAI-ARIA link pattern defines a navigable reference to a resource. [GOV.UK Details](https://design-system.service.gov.uk/components/details/) · [WAI-ARIA Link Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/link/) | Both prototypes put the record link and the pending decision in view. References and technical events can be revealed separately. A second request with no construction record explains the missing artifact. | This walkthrough checks the documented choices against the prototype markup. Layout selection, integrated behavior, and observation with another project remain open. |
+
+### Follow-up decision on catalog coverage
+
+- **Verified gap.** Mission 18 already asks for comparison and component
+  selection. The kit gave four worked surface examples and seven component
+  examples. It lacked a separate layout index and an explicit way to gather
+  candidates by task before choosing.
+- **Inference and context.** The relevance of an option depends on entry,
+  frequency of switching, information density, required interaction states, and
+  available components. A longer unstructured list can still hide a relevant
+  alternative. A catalog imported wholesale from one design system can bias
+  choices toward its services or implementation.
+- **Capabilities and limits.** The project inventory gives implementable
+  components. GOV.UK and USWDS give public-service examples, Carbon covers
+  dense operational data, and W3C describes widget behavior. A local index can
+  connect these sources while retaining project ownership. Coverage in a
+  reference document does not establish that an agent actually considered it.
+- **Plan P1.** Expand the existing library for operational web applications.
+  Index surface patterns, layouts, and component roles by task. Have mission
+  18 record the relevant entries considered, the comparison result, and any
+  combination or new proposal. Keep provider-specific variants in their
+  upstream catalogs and detailed implementations in the destination.
+- **Evaluation of P1.** Check the index against two tasks with different
+  needs: approval with revised evidence, and a guided intake flow with saved
+  progress and validation. The result can show whether the index offers
+  distinct candidates. Whether agents use it consistently still requires an
+  independent handoff in a consuming project.
+
+**Coverage walkthrough.** The index provided a queue, dedicated detail, split
+layout, and comparison view for approval with revised evidence. A visible
+warning and a disclosure support different parts of that task. For a guided
+intake with saved progress, a form page, guided sequence, and task hub give
+distinct entry and completion alternatives. A radio group, file input, and
+linked error summary cover the selected input and recovery needs. This check
+evaluated the catalog entries and their suitability for those two scenarios.
+It did not measure application by an independent agent.

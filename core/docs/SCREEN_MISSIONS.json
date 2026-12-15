@@ -1,0 +1,162 @@
+[
+  {
+    "id": "01",
+    "title": "Scientific Foundation",
+    "guide": "Connect a relevant research finding and its limitations to a design criterion for this task."
+  },
+  {
+    "id": "02",
+    "title": "Standards & Normative Foundation",
+    "guide": "Select the applicable accessibility, quality, and domain standards and the checks they imply."
+  },
+  {
+    "id": "03",
+    "title": "Professional Knowledge",
+    "guide": "Cite an author or method and explain the design decision it informs."
+  },
+  {
+    "id": "04",
+    "title": "Evidence Consolidation",
+    "guide": "Reconcile domain sources, comparative examples, hypotheses, and missing evidence."
+  },
+  {
+    "id": "05",
+    "title": "Discipline Mapping",
+    "guide": "Identify who owns the domain rules, design, engineering, accessibility, and evaluation."
+  },
+  {
+    "id": "06",
+    "title": "Capability Mapping",
+    "guide": "Map what the person needs to be able to do, including recovery and handoff."
+  },
+  {
+    "id": "07",
+    "title": "Screen Ontology",
+    "guide": "Name the records, regions, controls, and states in the project's vocabulary."
+  },
+  {
+    "id": "08",
+    "title": "Knowledge Integration",
+    "guide": "Connect rules and data to visible regions, decisions, states, and evidence."
+  },
+  {
+    "id": "09",
+    "title": "Design Methodologies",
+    "guide": "Choose and apply the methods that answer the screen's design questions."
+  },
+  {
+    "id": "10",
+    "title": "Engineering Methodologies",
+    "guide": "Specify components, data contracts, interactions, and verification fit for the destination."
+  },
+  {
+    "id": "11",
+    "title": "Industry Frameworks",
+    "guide": "Inspect relevant professional examples and document which choices transfer."
+  },
+  {
+    "id": "12",
+    "title": "Comparative & Gap Analysis",
+    "guide": "Compare feasible options using the same task, states, content, and viewports."
+  },
+  {
+    "id": "13",
+    "title": "Methodology Architecture",
+    "guide": "Adapt the workflow to this task and identify where new evidence reopens a decision."
+  },
+  {
+    "id": "14",
+    "title": "Activity & Dependency Design",
+    "guide": "Use SCREEN_INTERACTION_PATTERNS.md to compare applicable behaviors. Record the trigger, conditions, result, focus, and recovery for consequential interactions."
+  },
+  {
+    "id": "15",
+    "title": "Deliverable Engineering",
+    "guide": "Choose the brief, sketches, wireflow, or implementation evidence needed by the recipient."
+  },
+  {
+    "id": "16",
+    "title": "Quality Gates",
+    "guide": "Record readiness, the source of any blocker, and the evidence needed to resolve it."
+  },
+  {
+    "id": "17",
+    "title": "Templates & Artifacts",
+    "guide": "Use the screen brief or the owning project specification and link the working artifacts."
+  },
+  {
+    "id": "18",
+    "title": "Screen Pattern Library",
+    "guide": "Use SCREEN_PATTERN_LIBRARY.md to compare applicable surfaces, layouts, and components. Name the selected layout and explain where it applies. Record candidates and tradeoffs or propose a new option for a documented gap."
+  },
+  {
+    "id": "19",
+    "title": "Agent Architecture",
+    "guide": "Record which roles or agents were actually needed. Designing shared orchestration belongs to the kit."
+  },
+  {
+    "id": "20",
+    "title": "Workflow Integration",
+    "guide": "Record the project's actual entry path, handoff, and trace or tool integration."
+  },
+  {
+    "id": "21",
+    "title": "Blind Expert Review",
+    "guide": "Record an independent review without disclosing the recommendation, or why it remains open."
+  },
+  {
+    "id": "22",
+    "title": "Contextual Expert Review",
+    "guide": "Review assumptions and consequential rules with the domain owner or a contextual expert."
+  },
+  {
+    "id": "23",
+    "title": "Cross-Disciplinary Audit",
+    "guide": "Review applicable product, design, engineering, accessibility, and quality evidence."
+  },
+  {
+    "id": "24",
+    "title": "Methodology Refinement",
+    "guide": "Record changes prompted by the case, and their applicability to the reusable method."
+  },
+  {
+    "id": "25",
+    "title": "Pilot Design",
+    "guide": "Define a realistic fixture, task, success criteria, and evaluation limits."
+  },
+  {
+    "id": "26",
+    "title": "Reference Screen Design",
+    "guide": "Use SCREEN_VISUAL_TREATMENTS.md to choose a treatment. Produce comparable image sketches and annotate layout, visual treatment, components, and proposed interactions."
+  },
+  {
+    "id": "27",
+    "title": "Reference Implementation",
+    "guide": "Implement only the approved scope. Identify simulation, production wiring, and pending dependencies."
+  },
+  {
+    "id": "28",
+    "title": "Empirical Evaluation",
+    "guide": "Separate observed browser results from user-task observations and their limits."
+  },
+  {
+    "id": "29",
+    "title": "Methodology Consolidation",
+    "guide": "Record transferable findings. Generalizing the method belongs to the kit program."
+  },
+  {
+    "id": "30",
+    "title": "Documentation & Playbook",
+    "guide": "Deliver the screen's rationale, linked evidence, and handoff. Maintain kit-wide documentation separately."
+  },
+  {
+    "id": "31",
+    "title": "Distribution Package",
+    "guide": "Record a package test only when distribution is in the scope of the request."
+  },
+  {
+    "id": "32",
+    "title": "Final Acceptance & Release",
+    "guide": "Identify the authority and remaining acceptance steps. Kit release remains a program decision."
+  }
+]

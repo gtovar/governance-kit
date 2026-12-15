@@ -137,7 +137,7 @@ cmd_project() {
   # Documentation governance policies (never overwrite)
   local docs_dest="$target/docs"
   mkdir -p "$docs_dest"
-  for doc in index.md ADR_POLICY.md documentation_rules.md git_hygiene.md good_practices.md session_rituals.md TESTING_STRATEGY.md SCREEN_DESIGN_PLAYBOOK.md SCREEN_PATTERN_LIBRARY.md learning_capture.md instruction-registry.json instruction-registry.schema.json; do
+  for doc in index.md ADR_POLICY.md documentation_rules.md git_hygiene.md good_practices.md session_rituals.md TESTING_STRATEGY.md SCREEN_DESIGN_PLAYBOOK.md SCREEN_MISSIONS.json SCREEN_PATTERN_LIBRARY.md SCREEN_VISUAL_TREATMENTS.md SCREEN_INTERACTION_PATTERNS.md learning_capture.md instruction-registry.json instruction-registry.schema.json; do
     if [ -e "$docs_dest/$doc" ]; then
       skip "$docs_dest/$doc"
     else
@@ -212,7 +212,7 @@ cmd_project() {
   fi
 
   # Deterministic governance checks and adversarial verification
-  for py in governance-audit.py check-registry.py verify_votes.py governance-kit-update.py; do
+  for py in screen_trace.py governance-audit.py check-registry.py verify_votes.py governance-kit-update.py; do
     if [ -e "$script_dest/$py" ]; then
       skip "$script_dest/$py"
     else

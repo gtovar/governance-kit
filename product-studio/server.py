@@ -24,6 +24,9 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent
 DB = Path(os.environ.get('STUDIO_DB', ROOT / '.local' / 'studio.sqlite3')).resolve()
+sys.path.insert(0, str(ROOT.parent / 'scripts'))
+import screen_trace
+
 STATIC = ROOT / 'static'
 SYSTEM_MODEL = ROOT / 'system-model.json'
 MAX_BODY = 128_000
@@ -443,7 +446,7 @@ separate and do not quote internal project IDs.'''
     return policy + '\n\nProject data (JSON):\n' + json.dumps(payload, ensure_ascii=False)
 
 
-def invoke_codex(prompt, workspace='', mode='discuss', schema=None, research=False):
+def invoke_codex(prompt, workspace='', mode='discuss', schema=None, research=False, trace=None):
     executable = shutil.which('codex')
     if not executable:
         raise RuntimeError('No se encontró Codex. Instálalo e inicia sesión antes de volver a intentar.')
@@ -454,6 +457,8 @@ def invoke_codex(prompt, workspace='', mode='discuss', schema=None, research=Fal
         command.extend(['exec', '--ignore-user-config', '--sandbox',
                    'workspace-write' if mode == 'work' else 'read-only',
                    '--ephemeral', '--skip-git-repo-check', '--color', 'never'])
+        if trace:
+            command.append('--json')
         if schema:
             command.extend(['--output-schema', str(schema)])
         command.append('-')
@@ -466,10 +471,20 @@ def invoke_codex(prompt, workspace='', mode='discuss', schema=None, research=Fal
         raise RuntimeError('La IA tardó demasiado.' + suffix) from exc
     except OSError as exc:
         raise RuntimeError('No se pudo iniciar Codex. Comprueba que la carpeta y Codex sigan disponibles.') from exc
+    answer = proc.stdout.strip()
+    if trace:
+        messages = []
+        with screen_trace.connect(trace[0]) as db:
+            for line in proc.stdout.splitlines():
+                event = json.loads(line)
+                screen_trace.log_runtime(db, trace[1], event)
+                item = event.get('item', {})
+                if item.get('type') == 'agent_message':
+                    messages.append(item.get('text', ''))
+        answer = '\n'.join(messages).strip()
     if proc.returncode != 0:
         suffix = ' Podría haber modificado archivos; revísalos antes de intentar de nuevo.' if mode == 'work' else ''
         raise RuntimeError('Codex no pudo completar la solicitud. Comprueba la sesión y la conexión.' + suffix)
-    answer = proc.stdout.strip()
     if not answer:
         suffix = ' Podría haber modificado archivos; revísalos antes de intentar de nuevo.' if mode == 'work' else ''
         raise RuntimeError('Codex devolvió una respuesta vacía.' + suffix)
@@ -627,6 +642,17 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 with connect() as db:
                     project = project_data(db, path.split('/')[3])
+                    if path.endswith('/screen-trace'):
+                        if not project['workspace']:
+                            raise ValueError('Configure a project folder first')
+                        content = screen_trace.report(Path(project['workspace']).resolve()).encode()
+                        self.send_response(200)
+                        self.send_header('Content-Type', 'text/html; charset=utf-8')
+                        self.send_header('Content-Security-Policy', "sandbox; default-src 'none'; style-src 'unsafe-inline'")
+                        self.send_header('Cache-Control', 'no-store')
+                        self.end_headers()
+                        self.wfile.write(content)
+                        return
                     if path.endswith('/search'):
                         from urllib.parse import parse_qs
                         query = parse_qs(urlparse(self.path).query).get('q', [''])[0]
@@ -870,9 +896,30 @@ class Handler(BaseHTTPRequestHandler):
                                 prompt += ('\n\nThe user enabled live web search for this request. '
                                            'Use it when relevant, cite direct sources, and distinguish '
                                            'what was actually checked from what remains uncertain.')
-                            db.execute('INSERT INTO messages VALUES (?, ?, ?, ?, ?)', (uuid.uuid4().hex, project_id, 'user', message, now))
+                            message_id = uuid.uuid4().hex
+                            db.execute('INSERT INTO messages VALUES (?, ?, ?, ?, ?)', (message_id, project_id, 'user', message, now))
                             db.commit()
-                            answer = invoke_codex(prompt, project['workspace'], mode, research=research)
+                            trace_root = Path(project['workspace']) if project['workspace'] else None
+                            traced = mode == 'work' and message.startswith('screen-trace ')
+                            if traced:
+                                with screen_trace.connect(trace_root) as trace_db:
+                                    request_id = screen_trace.start(trace_db, message[13:93], message_id)
+                                    screen_trace.record(trace_db, request_id, None, None, 'request', message[13:])
+                                    screen_trace.record(trace_db, request_id, None, None, 'observed', 'Umbral dispatched work')
+                                prompt += (f'\nScreen trace ID {request_id}. Start by assessing the 32 missions '
+                                           'with scripts/screen_trace.py missions and use '
+                                           'docs/SCREEN_DESIGN_PLAYBOOK.md to carry out the applicable work.')
+                            try:
+                                options = {'trace': (trace_root, request_id)} if traced else {}
+                                answer = invoke_codex(prompt, project['workspace'], mode, research=research, **options)
+                                if traced:
+                                    with screen_trace.connect(trace_root) as trace_db:
+                                        screen_trace.record(trace_db, request_id, None, None, 'summary', answer)
+                            finally:
+                                if traced:
+                                    with screen_trace.connect(trace_root) as trace_db:
+                                        screen_trace.record(trace_db, request_id, None, None, 'observed',
+                                                            'Codex invocation ended')
                             now = time.time()
                             db.execute('INSERT INTO messages VALUES (?, ?, ?, ?, ?)', (uuid.uuid4().hex, project_id, 'assistant', answer, now))
                             db.execute('UPDATE projects SET updated_at = ? WHERE id = ?', (now, project_id))

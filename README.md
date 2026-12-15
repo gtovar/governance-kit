@@ -167,10 +167,14 @@ Reconcile governance findings.
 [screen brief template](core/templates/screen_brief_template.md) provide a
 workflow for screen design, handoff, implementation, and verification. All
 project profiles receive both documents. The shipped constitution routes
-screen work to the playbook. Projects with a customized constitution can adopt
-that routing entry through their existing local governance process.
+screen work to the [32 original missions](core/docs/SCREEN_MISSIONS.json).
+Each request starts by assessing those missions. The playbook, brief, and
+pattern library support applicable work. Projects with a customized
+constitution can adopt that routing entry through their governance process.
 The design rubric evaluates viable options against task and domain evidence
 before the owner elects to weigh reuse, time, cost, or effort.
+The playbook starts visual comparisons with static image sketches and calls for
+interactive prototypes when the choice depends on trying behavior.
 The handoff includes a screen construction record linking design decisions
 and the applicable playbook steps to their sources and rendered evidence.
 The draft [Knowledge Foundation report](reports/screen-design-knowledge-foundation.md)
@@ -180,8 +184,11 @@ matches the owner's 32 missions and 10 deliverables against current evidence.
 The current tree supports 21 missions at their documented scope, with eight
 partial, two without dedicated evidence, and final acceptance pending.
 The installable [screen pattern library](core/docs/SCREEN_PATTERN_LIBRARY.md)
-compares record pages, dialogs, embedded sections, and work queues using
-independent examples. The
+provides task-based indexes of surfaces, layouts, and components with
+practical examples and checks. Mission 18 uses those indexes to compare
+candidates before sketching. Mission 14 uses the [interaction index](core/docs/SCREEN_INTERACTION_PATTERNS.md),
+and mission 26 uses the [visual treatment reference](core/docs/SCREEN_VISUAL_TREATMENTS.md).
+The brief records the named layout, tradeoffs, and verification. The
 [transfer findings](reports/screen-design-program.md#transfer-test-on-exception-approvals)
 explain why the method separates the entry surface from the review surface.
 The kit owns the methodology, templates, and reusable examples. Consumer
@@ -191,6 +198,52 @@ records this boundary. Open decisions include a portable reference implementatio
 representative user observation, screen-specialist agent architecture, blind
 review, and final release acceptance. Evaluate Spec Kit automation after
 repeated use. This experiment does not advance a kit roadmap phase.
+
+The experimental portable screen trace records per-request control history and provides a
+local viewer shared with Umbral. The agent handling an ordinary screen request records the
+brief and generates the viewer in the same conversation. The viewer shows each request's
+mission dispositions and supporting evidence before the recorded work history.
+The playbook controls remain available as a checklist. The pre-build check
+reports unassessed or blocked missions for new requests. The system check and
+human review have separate labels.
+The viewer illustrates four worked surface examples from the library and supports named
+links to project-local design artifacts. The approval pilot's redesign compares
+three layouts as static images at desktop and mobile widths using the same
+evidence-change scenario. The proposal keeps a dedicated detail and opens
+version comparison when the evidence changes. Approval authority is unresolved.
+The redesign annotates all six sketches with layout, visual treatment,
+named components and their roles, and proposed interactions. Clean PNGs remain accessible.
+The approval pilot also compares two visual treatments of the same evidence-review
+state at desktop and mobile widths. The local viewer links the annotated PNGs and
+the supporting rationale. The visual direction remains open for owner review.
+After feedback reopened the layout choice, the case compared a change-first detail
+with a step-based review. Its local record identifies UX and UI evidence and
+keeps the layout choice, independent review, and approval authority open.
+The local viewer keeps current design material visible and folds superseded
+artifacts into previous versions. The approval case links its current design
+and version-comparison simulation from the active material.
+Its local construction record links playbook activities to the case decisions,
+source material, and verification limits.
+The approval case carries its prior 32-mission review into the viewer and links
+an interactive evidence-change exercise. The record identifies case evidence,
+the work that remains, and missions owned by the kit program.
+The viewer redesign record compares a persistent request list with a dedicated
+detail and separate index. The prototype favors the persistent list. Selection
+of the production layout remains open.
+The approval-screen pilot verified the local viewer in Chrome at desktop and mobile widths,
+separate request histories, and a failed pre-build check when approval authority was missing.
+The pilot used agent-led logging and the recorded CLI check. Full-turn automatic capture
+in interactive Codex and Claude, a live Umbral conversation through to the viewer, and
+independent usability evaluation remain open.
+See the [usage and controls](core/docs/SCREEN_DESIGN_PLAYBOOK.md#inspect-a-request-across-agents).
+
+The [Prisma V3 screen inventory](reports/prisma-v3-screen-inventory.md) applies
+the agent-led method to a separate project's specifications. It records a
+document-based screen count, cross-role flows, and alternatives. The
+[issued-offer case](reports/prisma-v3-screen-inventory.md#issued-offer-study)
+includes a local role-based prototype and annotated desktop and mobile views.
+The local viewer opens the Spanish screen catalog and compares two layouts and
+two visual treatments for the same dispute. A retrospective catalog review records the rationale for each of the 12 layouts and eight reference treatments. The viewer now pairs six layout and treatment combinations at both widths. Product-owner and usability review remain open.
 
 **EXPERIMENT (Umbral product workspace)**: `product-studio/` is a standalone
 local implementation of an AI-assisted product workspace, created to make the
