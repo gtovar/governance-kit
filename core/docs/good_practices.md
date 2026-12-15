@@ -41,7 +41,7 @@
 - **DRY** — no duplication; refactor repeated code into shared functions/classes.
 - **KISS** — keep it simple; avoid needless complexity.
 - **YAGNI** — don't build what is not needed now; focus on current requirements.
-- **Standard-first** — before building your own tooling (a script, wrapper, helper, or small framework), name the standard tool the ecosystem uses for that job and record why it does not fit. This holds even when a spec or task names the custom tool: the spec states the need, not necessarily the right tool. Verify any limitation you claim for the standard tool by running it; a limit stated from memory is an unverified inference. If the standard tool fits, use it and amend the task.
+- **Standard-first** — before building your own tooling (a script, wrapper, helper, or small framework), name the standard tool the ecosystem uses for that job and record why it does not fit. This holds even when a spec or task names the custom tool: the spec states the need, not necessarily the right tool. Verify any limitation you claim for the standard tool by running it; a limit stated from memory is an unverified inference. If the standard tool fits, propose amending the spec or task through the project's spec process (record it as an open decision for the owner); do not edit a spec on your own authority.
 - **SOLID** — SRP, OCP, LSP, ISP, DIP.
 - High cohesion within modules; low coupling between modules.
 - Errors: handle consistently, clear messages, specific exception types, centralized logging strategy.
