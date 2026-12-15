@@ -20,7 +20,7 @@ For the work under review, verify:
 4. **Canonical docs**: were the affected canonical artifacts updated in the same change?
 5. **Facts vs inferences**: does any claim present an inference, hypothesis, or risk as a verified fact?
 6. **Invented requirements**: was any product requirement invented, or modified to justify existing code?
-7. **Premature architecture**: was architecture, infrastructure, tooling, or process introduced without a documented need?
+7. **Premature architecture**: was architecture, infrastructure, tooling, or process introduced without a documented need? **Standard-first**: was own tooling built where a standard tool exists, without naming that tool and why it does not fit, or with limits of the standard tool claimed but not verified (see `docs/good_practices.md`, Part 3)?
 8. **Silent decisions**: was any decision made implicitly that the rules require to be recorded as an open decision or ADR/DDR?
 9. **Useful comments**: do added comments explain why rather than restate code?
 10. **Engineering baseline**: does the code comply with `docs/good_practices.md` (naming, structure, SOLID, error handling, testing)?

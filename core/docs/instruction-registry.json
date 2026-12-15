@@ -171,6 +171,15 @@
       "requirement": { "no_real_pii_in_committed_artifacts": true },
       "severity": "block",
       "vehicle": "reviewer check #12 + good_practices.md"
+    },
+    {
+      "id": "STANDARD_FIRST_TOOLING",
+      "type": "decision_gate",
+      "category": "architecture",
+      "trigger": { "keywords": ["script", "wrapper", "helper", "tooling", "custom tool"] },
+      "requirement": { "standard_tool_named_before_own_tooling": true, "claimed_limits_verified_by_running": true },
+      "severity": "warn",
+      "vehicle": "good_practices.md (Part 3, Standard-first) + reviewer check #7"
     }
   ]
 }

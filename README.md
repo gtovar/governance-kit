@@ -363,6 +363,13 @@ installing the kit into Prisma v3, a GitHub Spec Kit project):
   adapter, policy headers and sections, reviewer lens names, two templates, the
   `PROJECT_STATE.md` placeholders and the pre-commit comments were in Spanish.
   Tests that matched the old messages were updated.
+- Standard-first rule (`good_practices.md`, Part 3; reviewer check #7 in the
+  skill and both adapters; registry `STANDARD_FIRST_TOOLING`, warn): before
+  building own tooling, name the standard tool and why it does not fit, even
+  when a spec names the custom tool, and verify claimed limits by running the
+  tool. Found in Prisma v3: a spec task asked for a custom `scripts/db.sh`, the
+  agent built it and claimed Docker Compose lacked features it has; neither the
+  kit nor Spec Kit asked whether a standard tool existed.
 - Left open: `decision-expander` is still written in Spanish and declares Spanish
   output by design; the constitution keeps the Spanish truth labels (`HECHO`,
   `HIPÓTESIS`…) and the "si toco X" heading; template file names such as
